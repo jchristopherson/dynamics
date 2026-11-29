@@ -30,7 +30,8 @@ module dynamics_flexible_body_solvers
         create_csr_matrix, create_empty_csr_matrix
     use lapack, only : DGETRF, DGETRS, DPOTRF, DGESVD
     use diffeq, only : ode_container, ggl_container, ode_integrator, bdf, rosenbrock, &
-        kennedy_carpenter_4, kennedy_carpenter_5
+        kennedy_carpenter_4, kennedy_carpenter_5, DIFFEQ_FULL_NEWTON_SOLVE, &
+        DIFFEQ_QUASI_NEWTON_SOLVE, DIFFEQ_MODIFIED_NEWTON_SOLVE
     implicit none
     private
     public :: flexible_static_settings
@@ -38,6 +39,7 @@ module dynamics_flexible_body_solvers
     public :: solve_flexible_static
     public :: solve_flexible_transient, flexible_transient_settings, flexible_load_callback
     public :: FLEXIBLE_BDF, FLEXIBLE_ROSENBROCK, FLEXIBLE_KENNEDY_CARPENTER_4, FLEXIBLE_KENNEDY_CARPENTER_5
+    public :: DIFFEQ_FULL_NEWTON_SOLVE, DIFFEQ_QUASI_NEWTON_SOLVE, DIFFEQ_MODIFIED_NEWTON_SOLVE
 
     integer, parameter :: FLEXIBLE_BDF = 1
         !! Backward differentiation formula (the transient default).
@@ -76,6 +78,24 @@ module dynamics_flexible_body_solvers
         logical :: sparse = .false.
             !! Use sparse BDF mass matrices and Newton solves. Only BDF supports
             !! this option; the default dense path supports all integrators.
+        integer :: bdf_solver_scheme = DIFFEQ_MODIFIED_NEWTON_SOLVE
+            !! For the BDF solver, there are 3 possible solution schemes to
+            !! handle the linear system arrising as part of the solution process.
+            !!
+            !! - DIFFEQ_MODIFIED_NEWTON_SOLVER: A modified Newton solver that
+            !!  attempts to maximize the reuse of the Jacobian matrix to avoid
+            !!  potentially unneccesary Jacobian evaluations.  This path is
+            !!  available for both dense and sparse systems.
+            !!
+            !! - DIFFEQ_QUASI_NEWTON_SOLVER: A good-Broyden type quasi-Newton
+            !!  scheme to further minimize the evaluations of the Jacobian 
+            !!  matrix.  This path is only available for dense systems.  For
+            !!  sparse systems, this path falls back to a modified Newton
+            !!  solver.
+            !!
+            !! - DIFFEQ_FULL_NEWTON_SOLVER: A full Newton solver that evaluates
+            !!  the Jacobian matrix on every iteration.  This path is available
+            !!  for both dense and sparse systems.
     end type
 
     abstract interface
@@ -327,6 +347,11 @@ contains
         call solver%set_maximum_step_size(opts%maximum_step_size)
         call solver%set_step_limit(opts%step_limit)
         call solver%set_allow_overshoot(.false.)
+
+        select type (solver)
+        class is (bdf)
+            call solver%set_linear_solver_scheme(opts%bdf_solver_scheme)
+        end select
 
         ! State order is [q, v] or [q, v, lambda, mu] with joints.
         allocate(state(2*n+2*nc), source=0.0d0)
