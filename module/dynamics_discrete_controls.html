@@ -216,13 +216,13 @@ conversions between continuous and discrete forms.</p>
       <ul class="list-group">
           <li class="list-group-item">
             <ul class="list-inline">
-                <li><a href="http://fortranwiki.org/fortran/show/ieee_arithmetic">ieee_arithmetic</a></li>
-                <li>nonlin_polynomials</li>
-                <li><a href='../module/dynamics_error_handling.html'>dynamics_error_handling</a></li>
                 <li><a href='../module/dynamics_helper.html'>dynamics_helper</a></li>
-                <li>linalg</li>
                 <li><a href="http://fortranwiki.org/fortran/show/iso_fortran_env">iso_fortran_env</a></li>
+                <li>linalg</li>
+                <li><a href='../module/dynamics_error_handling.html'>dynamics_error_handling</a></li>
+                <li>nonlin_polynomials</li>
                 <li><a href='../module/dynamics_controls.html'>dynamics_controls</a></li>
+                <li><a href="http://fortranwiki.org/fortran/show/ieee_arithmetic">ieee_arithmetic</a></li>
             </ul>
           </li>
       </ul>
@@ -606,7 +606,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~3"></span>
+              <span class="anchor" id="variable-a~4"></span>
               real(kind=real64),
             </td>
               <td>public,</td>
@@ -623,7 +623,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-b"></span>
+              <span class="anchor" id="variable-b~2"></span>
               real(kind=real64),
             </td>
               <td>public,</td>
@@ -640,7 +640,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-c"></span>
+              <span class="anchor" id="variable-c~2"></span>
               real(kind=real64),
             </td>
               <td>public,</td>
@@ -657,7 +657,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-d"></span>
+              <span class="anchor" id="variable-d~2"></span>
               real(kind=real64),
             </td>
               <td>public,</td>
@@ -729,7 +729,7 @@ parameter
                 <td>
                     procedure
                     ,                  public
-                  :: <strong><a href='../type/discrete_state_space.html#boundprocedure-evaluate_output'>evaluate_output</a></strong>
+                  :: <strong><a href='../type/discrete_state_space.html#boundprocedure-evaluate_output~2'>evaluate_output</a></strong>
  =>
                     dss_eval_output
 <small>Function</small>                </td>
@@ -739,7 +739,7 @@ parameter
                 <td>
                     procedure
                     ,                  public
-                  :: <strong><a href='../type/discrete_state_space.html#boundprocedure-poles'>poles</a></strong>
+                  :: <strong><a href='../type/discrete_state_space.html#boundprocedure-poles~3'>poles</a></strong>
  =>
                     dss_poles
 <small>Function</small>                </td>
@@ -749,7 +749,7 @@ parameter
                 <td>
                     procedure
                     ,                  public
-                  :: <strong><a href='../type/discrete_state_space.html#boundprocedure-to_transfer_function'>to_transfer_function</a></strong>
+                  :: <strong><a href='../type/discrete_state_space.html#boundprocedure-to_transfer_function~2'>to_transfer_function</a></strong>
  =>
                     dss_to_tf
 <small>Function</small>                </td>
@@ -759,7 +759,7 @@ parameter
                 <td>
                     procedure
                     ,                  public
-                  :: <strong><a href='../type/discrete_state_space.html#boundprocedure-zeros'>zeros</a></strong>
+                  :: <strong><a href='../type/discrete_state_space.html#boundprocedure-zeros~3'>zeros</a></strong>
  =>
                     dss_zeros
 <small>Function</small>                </td>
@@ -798,7 +798,7 @@ The polynomial coefficients are stored in ascending powers of
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x"></span>
+              <span class="anchor" id="variable-x~2"></span>
               type(polynomial),
             </td>
               <td>public</td>
@@ -815,7 +815,7 @@ The polynomial coefficients are stored in ascending powers of
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-y"></span>
+              <span class="anchor" id="variable-y~2"></span>
               type(polynomial),
             </td>
               <td>public</td>
@@ -877,7 +877,7 @@ The polynomial coefficients are stored in ascending powers of
                 <td>
                     procedure
                     ,                  public
-                  :: <strong><a href='../type/discrete_transfer_function.html#boundprocedure-evaluate~2'>evaluate</a></strong>
+                  :: <strong><a href='../type/discrete_transfer_function.html#boundprocedure-evaluate~3'>evaluate</a></strong>
  =>
                     dtf_eval_omega
 <small>Function</small>                </td>
@@ -887,7 +887,7 @@ The polynomial coefficients are stored in ascending powers of
                 <td>
                     procedure
                     ,                  public
-                  :: <strong><a href='../type/discrete_transfer_function.html#boundprocedure-poles~2'>poles</a></strong>
+                  :: <strong><a href='../type/discrete_transfer_function.html#boundprocedure-poles~4'>poles</a></strong>
  =>
                     dtf_poles
 <small>Function</small>                </td>
@@ -897,7 +897,7 @@ The polynomial coefficients are stored in ascending powers of
                 <td>
                     procedure
                     ,                  public
-                  :: <strong><a href='../type/discrete_transfer_function.html#boundprocedure-to_ccf_state_space'>to_ccf_state_space</a></strong>
+                  :: <strong><a href='../type/discrete_transfer_function.html#boundprocedure-to_ccf_state_space~2'>to_ccf_state_space</a></strong>
  =>
                     dtf_to_ccf_statespace
 <small>Function</small>                </td>
@@ -907,7 +907,7 @@ The polynomial coefficients are stored in ascending powers of
                 <td>
                     procedure
                     ,                  public
-                  :: <strong><a href='../type/discrete_transfer_function.html#boundprocedure-to_ocf_state_space'>to_ocf_state_space</a></strong>
+                  :: <strong><a href='../type/discrete_transfer_function.html#boundprocedure-to_ocf_state_space~2'>to_ocf_state_space</a></strong>
  =>
                     dtf_to_ocf_statespace
 <small>Function</small>                </td>
@@ -917,7 +917,7 @@ The polynomial coefficients are stored in ascending powers of
                 <td>
                     procedure
                     ,                  public
-                  :: <strong><a href='../type/discrete_transfer_function.html#boundprocedure-zeros~2'>zeros</a></strong>
+                  :: <strong><a href='../type/discrete_transfer_function.html#boundprocedure-zeros~4'>zeros</a></strong>
  =>
                     dtf_zeros
 <small>Function</small>                </td>
@@ -1200,7 +1200,7 @@ stopping if the sample time, method, or numerical transform is invalid.</p>
           <p class="text-right">
             Documentation generated by 
             <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-30 11:39            </p>
+ on 2026-11-30 11:40            </p>
         </div>
       </div>
       <br>
