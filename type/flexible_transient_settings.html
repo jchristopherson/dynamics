@@ -90,7 +90,7 @@
           <li id="statements"><i class="fa fa-list-ol"></i>
             <a data-toggle="tooltip"
                data-placement="bottom" data-html="true"
-               title="<p> 1.0% of total for derived types.</p>Including implementation: 10 statements,  0.1% of total for derived types.">10 statements</a>
+               title="<p> 1.2% of total for derived types.</p>Including implementation: 12 statements,  0.2% of total for derived types.">12 statements</a>
           </li>
 
             <li id="source-file">
@@ -128,12 +128,14 @@
       <div id="vars-0" class="panel-collapse collapse">
         <div class="list-group">
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-absolute_tolerance">absolute_tolerance</a>
+            <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-bdf_solver_scheme">bdf_solver_scheme</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-constraint_tolerance">constraint_tolerance</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-maximum_step_size">maximum_step_size</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-minimum_step_size">minimum_step_size</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-nthreads~6">nthreads</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-relative_tolerance">relative_tolerance</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-solver~5">solver</a>
+            <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-sparse~2">sparse</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-step_limit">step_limit</a>
         </div>
       </div>
@@ -180,12 +182,14 @@ settings must be finite.</p>
       <div id="vars-1" class="panel-collapse collapse">
         <div class="list-group">
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-absolute_tolerance">absolute_tolerance</a>
+            <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-bdf_solver_scheme">bdf_solver_scheme</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-constraint_tolerance">constraint_tolerance</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-maximum_step_size">maximum_step_size</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-minimum_step_size">minimum_step_size</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-nthreads~6">nthreads</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-relative_tolerance">relative_tolerance</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-solver~5">solver</a>
+            <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-sparse~2">sparse</a>
             <a class="list-group-item" href="../type/flexible_transient_settings.html#variable-step_limit">step_limit</a>
         </div>
       </div>
@@ -241,6 +245,44 @@ settings must be finite.</p>
             <td>
                 <p>Positive absolute error tolerance applied to every integrated
 state component, including algebraic variables when present.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bdf_solver_scheme"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>bdf_solver_scheme</strong></td>
+<td> =</td>
+                <td>DIFFEQ_MODIFIED_NEWTON_SOLVE</td>
+            <td>
+                <p>For the BDF solver, there are 3 possible solution schemes to
+handle the linear system arrising as part of the solution process.</p>
+<ul>
+<li>
+<p>DIFFEQ_MODIFIED_NEWTON_SOLVER: A modified Newton solver that
+ attempts to maximize the reuse of the Jacobian matrix to avoid
+ potentially unneccesary Jacobian evaluations.  This path is
+ available for both dense and sparse systems.</p>
+</li>
+<li>
+<p>DIFFEQ_QUASI_NEWTON_SOLVER: A good-Broyden type quasi-Newton
+ scheme to further minimize the evaluations of the Jacobian 
+ matrix.  This path is only available for dense systems.  For
+ sparse systems, this path falls back to a modified Newton
+ solver.</p>
+</li>
+<li>
+<p>DIFFEQ_FULL_NEWTON_SOLVER: A full Newton solver that evaluates
+ the Jacobian matrix on every iteration.  This path is available
+ for both dense and sparse systems.</p>
+</li>
+</ul>
             </td>
         </tr>
         <tr>
@@ -352,6 +394,24 @@ component. Models with disparate scales may need rescaling.</p>
         </tr>
         <tr>
             <td>
+              <span class="anchor" id="variable-sparse~2"></span>
+              logical,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>sparse</strong></td>
+<td> =</td>
+                <td>.false.</td>
+            <td>
+                <p>Use sparse BDF mass matrices and Newton solves. Only BDF supports
+this option; the default dense path supports all integrators.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
               <span class="anchor" id="variable-step_limit"></span>
               integer,
             </td>
@@ -392,7 +452,7 @@ component. Models with disparate scales may need rescaling.</p>
           <p class="text-right">
             Documentation generated by 
             <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-23 20:21            </p>
+ on 2026-11-30 11:39            </p>
         </div>
       </div>
       <br>
