@@ -510,6 +510,79 @@ function test_modal_response() result(rst)
 end function
 
 ! ------------------------------------------------------------------------------
+! ------------------------------------------------------------------------------
+! Verifies the dense and sparse modal_mass routines against an independent
+! evaluation of the effective modal mass and participation ratio.
+function test_modal_mass() result(rst)
+    use linalg, only : dense_to_csr
+    ! Arguments
+    logical :: rst
+
+    ! Parameters
+    real(real64), parameter :: tol = 1.0d-6
+
+    ! Local Variables
+    integer :: i
+    real(real64) :: m(3,3), k(3,3), r(3), rTMr, pTMp, pTMr
+    real(real64) :: meff_ref(3), mratio_ref(3), meff(3), mratio(3)
+    real(real64) :: meff_s(3), mratio_s(3)
+    real(real64), allocatable, dimension(:) :: freqs
+    real(real64), allocatable, dimension(:,:) :: modeshapes
+    type(csr_matrix) :: m_sparse
+
+    ! Initialization
+    rst = .true.
+
+    ! Same 3-DOF model used in test_modal_response
+    m = reshape([0.5d0, 0.0d0, 0.0d0, 0.0d0, 2.5d0, 0.0d0, &
+        0.0d0, 0.0d0, 0.75d0], [3, 3])
+    k = reshape([1.5d7, -1.0d7, 0.0d0, -1.0d7, 2.0d7, -1.0d7, &
+        0.0d0, -1.0d7, 1.5d7], [3, 3])
+    r = [1.0d0, 0.5d0, -0.3d0]
+
+    call modal_response(m, k, freqs, modeshapes)
+    rTMr = dot_product(r, matmul(m, r))
+
+    do i = 1, 3
+        pTMp = dot_product(modeshapes(:,i), matmul(m, modeshapes(:,i)))
+        pTMr = dot_product(modeshapes(:,i), matmul(m, r))
+        meff_ref(i) = pTMr**2 / pTMp
+        mratio_ref(i) = 1.0d2 * meff_ref(i) / rTMr
+    end do
+
+    call modal_mass(m, modeshapes, r, meff, mratio)
+    m_sparse = dense_to_csr(m)
+    call modal_mass(m_sparse, modeshapes, r, meff_s, mratio_s)
+
+    if (.not.assert(meff_ref, meff, tol)) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_modal_mass -1"
+    end if
+    if (.not.assert(mratio_ref, mratio, tol)) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_modal_mass -2"
+    end if
+    if (.not.assert(meff, meff_s, tol)) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_modal_mass -3"
+    end if
+    if (.not.assert(mratio, mratio_s, tol)) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_modal_mass -4"
+    end if
+
+    ! With the full modal set, the effective masses sum to r'Mr
+    if (abs(sum(meff) - rTMr) > tol) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_modal_mass -5"
+    end if
+    if (abs(sum(mratio) - 1.0d2) > tol) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_modal_mass -6"
+    end if
+end function
+
+! ------------------------------------------------------------------------------
 function test_frf_fit() result(rst)
     ! Arguments
     logical :: rst
