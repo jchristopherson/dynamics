@@ -4,6 +4,32 @@
 * **`dynamics_frequency_response`** computes single- and multiple-input frequency response functions, supports modal excitation, provides receptance/accelerance models and dynamic stiffness, and fits FRF data with nonlinear least squares.
 * **`dynamics_frequency_sweep`** integrates ODE models under harmonic excitation across a frequency range, including ascending or descending sweeps for nonlinear response, and provides a linear chirp excitation function.
 
+## Modal Mass
+
+The `modal_mass` routine computes each mode's effective modal mass and mass participation ratio for an influence vector `r`. The influence vector describes how the excitation or motion is applied to the system's degrees of freedom. For mode shape $\phi_i$, the effective modal mass and participation ratio are
+
+```math
+m_{eff,i} = \frac{(\phi_i^T M r)^2}{\phi_i^T M \phi_i},
+\qquad
+P_i = 100 \frac{m_{eff,i}}{r^T M r}.
+```
+
+Pass the mode shapes as columns of the modal matrix. The dense overload accepts a dense mass matrix, while the sparse overload accepts a CSR mass matrix; both return one effective mass and percentage ratio per mode. For example, using the modes computed by `modal_response`:
+
+```fortran
+real(real64), dimension(3,3) :: mass, stiffness
+real(real64), dimension(3) :: influence, effective_mass, participation
+real(real64), allocatable, dimension(:) :: frequencies
+real(real64), allocatable, dimension(:,:) :: modes
+
+! Set mass and stiffness matrices for the system.
+influence = [1.0d0, 1.0d0, 1.0d0]
+call modal_response(mass, stiffness, frequencies, modes)
+call modal_mass(mass, modes, influence, effective_mass, participation)
+```
+
+With a complete set of modes, the effective modal masses sum to $r^T M r$, and their participation ratios sum to 100 percent.
+
 ## Frequency Response Example
 Consider the following 3 DOF system. The [`frf_example_1`](../../examples/frf_example_1.f90) example illustrates how to use this library to compute the frequency response functions for this system.
 
