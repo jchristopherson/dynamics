@@ -15,16 +15,23 @@ module dynamics_modal_analysis
     use iso_fortran_env
     use dynamics_error_handling
     use dynamics_helper
-    use linalg, only : eigen, sort, csr_matrix, eigen, size
+    use linalg, only : eigen, sort, csr_matrix, eigen, size, matmul
+    use blas, only : dgemv
     implicit none
     private
     public :: compute_modal_damping
     public :: modal_response
     public :: normalize_mode_shapes
+    public :: modal_mass
 
     interface modal_response
         module procedure :: modal_response_dense
         module procedure :: modal_response_sparse
+    end interface
+
+    interface modal_mass
+        module procedure :: modal_mass_dense
+        module procedure :: modal_mass_sparse
     end interface
 
 contains
@@ -220,6 +227,108 @@ contains
             loc = maxloc(abs(x(:,i)), 1)
             factor = x(loc, i)
             x(:,i) = x(:,i) / factor
+        end do
+    end subroutine
+
+! ------------------------------------------------------------------------------
+    subroutine modal_mass_dense(mass, modal, r, m_effective, m_ratio)
+        !! Computes the effective modal mass and the mass participation
+        !! ratio.  Given the modal matrix \(\Phi = [\phi_1 \phi_2 ...]\),
+        !! the modal participation factor \(\Gamma\) is computed as 
+        !! \(\Gamma = \Phi M r\), where \(r\) is the influence vector.
+        !! The effective modal mass is then \(m_{eff,i} = \Gamma_{i}^{2} 
+        !! \left( \phi_{i}^{T} M \phi_{i} \right) \), and the modal participation
+        !! ratio is then \(P_{i} = 100 \frac{m_{eff,i}}{r^{T} M r}\).
+        real(real64), intent(in), dimension(:,:) :: mass
+            !! The N-by-N mass matrix.
+        real(real64), intent(in), dimension(:,:) :: modal
+            !! The N-by-L modal matrix, where L is less than or equal to N.
+        real(real64), intent(in), dimension(:) :: r
+            !! The N-element influence vector \(r\).
+        real(real64), intent(out), dimension(:) :: m_effective
+            !! An L-element array where the effective mass for each mode
+            !! is written.
+        real(real64), intent(out), dimension(:) :: m_ratio
+            !! An L-element array where the mass participation ratio for
+            !! each mode will be written.
+        
+        ! Local Variables
+        integer :: i, n, l
+        real(real64), allocatable, dimension(:) :: Mr, q, Mp
+        real(real64) :: rTMr, pTMp
+
+        ! Initialization
+        n = size(mass, 1)
+        l = size(modal, 2)
+
+        ! Input Check
+        if (size(mass, 2) /= n) error stop DYN_MATRIX_SIZE_ERROR
+        if (size(modal, 1) /= n) error stop DYN_MATRIX_SIZE_ERROR
+        if (size(r) /= n) error stop DYN_ARRAY_SIZE_ERROR
+        if (size(m_effective) /= l) error stop DYN_ARRAY_SIZE_ERROR
+        if (size(m_ratio) /= l) error stop DYN_ARRAY_SIZE_ERROR
+
+        ! Process
+        allocate(q(l))
+        Mr = matmul(mass, r)
+        rTMr = dot_product(r, Mr)
+        call DGEMV('T', n, l, 1.0d0, modal, n, Mr, 1, 0.0d0, q, 1) ! Phi**T * M * r
+        do i = 1, l
+            Mp = matmul(mass, modal(:,i))
+            pTMp = dot_product(modal(:,i), Mp)
+            m_effective(i) = q(i)**2 / pTMp
+            m_ratio(i) = 1.0d2 * m_effective(i) / rTMr
+        end do
+    end subroutine
+
+! ------------------------------------------------------------------------------
+    subroutine modal_mass_sparse(mass, modal, r, m_effective, m_ratio)
+        !! Computes the effective modal mass and the mass participation
+        !! ratio.  Given the modal matrix \(\Phi = [\phi_1 \phi_2 ...]\),
+        !! the modal participation factor \(\Gamma\) is computed as 
+        !! \(\Gamma = \Phi M r\), where \(r\) is the influence vector.
+        !! The effective modal mass is then \(m_{eff,i} = \Gamma_{i}^{2} 
+        !! \left( \phi_{i}^{T} M \phi_{i} \right) \), and the modal participation
+        !! ratio is then \(P_{i} = 100 \frac{m_{eff,i}}{r^{T} M r}\).
+        type(csr_matrix), intent(in) :: mass
+            !! The N-by-N mass matrix.
+        real(real64), intent(in), dimension(:,:) :: modal
+            !! The N-by-L modal matrix, where L is less than or equal to N.
+        real(real64), intent(in), dimension(:) :: r
+            !! The N-element influence vector \(r\).
+        real(real64), intent(out), dimension(:) :: m_effective
+            !! An L-element array where the effective mass for each mode
+            !! is written.
+        real(real64), intent(out), dimension(:) :: m_ratio
+            !! An L-element array where the mass participation ratio for
+            !! each mode will be written.
+        
+        ! Local Variables
+        integer :: i, n, l
+        real(real64), allocatable, dimension(:) :: Mr, q, Mp
+        real(real64) :: rTMr, pTMp
+
+        ! Initialization
+        n = size(mass, 1)
+        l = size(modal, 2)
+
+        ! Input Check
+        if (size(mass, 2) /= n) error stop DYN_MATRIX_SIZE_ERROR
+        if (size(modal, 1) /= n) error stop DYN_MATRIX_SIZE_ERROR
+        if (size(r) /= n) error stop DYN_ARRAY_SIZE_ERROR
+        if (size(m_effective) /= l) error stop DYN_ARRAY_SIZE_ERROR
+        if (size(m_ratio) /= l) error stop DYN_ARRAY_SIZE_ERROR
+
+        ! Process
+        allocate(q(l))
+        Mr = matmul(mass, r)
+        rTMr = dot_product(r, Mr)
+        call DGEMV('T', n, l, 1.0d0, modal, n, Mr, 1, 0.0d0, q, 1) ! Phi**T * M * r
+        do i = 1, l
+            Mp = matmul(mass, modal(:,i))
+            pTMp = dot_product(modal(:,i), Mp)
+            m_effective(i) = q(i)**2 / pTMp
+            m_ratio(i) = 1.0d2 * m_effective(i) / rTMr
         end do
     end subroutine
 
