@@ -296,7 +296,7 @@ contains
         type(hyperdual), intent(in), dimension(:) :: q
             !! Seeded element DOFs.
         class(*), intent(in), optional :: args
-            !! A [[beam_context]] containing an associated beam.
+            !! A `beam_context` containing an associated beam.
         type(hyperdual) :: energy
             !! Beam energy and seeded derivatives.
 

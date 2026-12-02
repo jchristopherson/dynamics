@@ -90,7 +90,7 @@
           <li id="statements"><i class="fa fa-list-ol"></i>
             <a data-toggle="tooltip"
                data-placement="bottom" data-html="true"
-               title=" 0.8% of total for modules and submodules.">114 statements</a>
+               title=" 1.3% of total for modules and submodules.">180 statements</a>
           </li>
 
             <li id="source-file">
@@ -133,6 +133,7 @@
       </div>
       <div id="inters-0" class="panel-collapse collapse">
         <div class="list-group">
+            <a class="list-group-item" href="../module/dynamics_modal_analysis.html#interface-modal_mass">modal_mass</a>
             <a class="list-group-item" href="../module/dynamics_modal_analysis.html#interface-modal_response">modal_response</a>
         </div>
       </div>
@@ -188,8 +189,8 @@
           <li class="list-group-item">
             <ul class="list-inline">
                 <li><a href='../module/dynamics_helper.html'>dynamics_helper</a></li>
-                <li><a href='../module/dynamics_error_handling.html'>dynamics_error_handling</a></li>
                 <li><a href="http://fortranwiki.org/fortran/show/iso_fortran_env">iso_fortran_env</a></li>
+                <li><a href='../module/dynamics_error_handling.html'>dynamics_error_handling</a></li>
                 <li>linalg</li>
             </ul>
           </li>
@@ -217,6 +218,7 @@
       </div>
       <div id="inters-1" class="panel-collapse collapse">
         <div class="list-group">
+            <a class="list-group-item" href="../module/dynamics_modal_analysis.html#interface-modal_mass">modal_mass</a>
             <a class="list-group-item" href="../module/dynamics_modal_analysis.html#interface-modal_response">modal_response</a>
         </div>
       </div>
@@ -266,6 +268,230 @@
     
     <section>
    <h2>Interfaces</h2>
+       <div class="panel panel-default">
+    <div class="panel-heading codesum">
+      <span class="anchor" id="interface-modal_mass"></span>
+      <h3>public        interface <a href='../interface/modal_mass.html'>modal_mass</a> 
+      </h3>
+    </div>
+    <ul class="list-group">
+          <li class="list-group-item">
+                <h3>
+    private  subroutine modal_mass_dense(mass, modal, r, m_effective, m_ratio)  
+
+    </h3>
+  <p>Computes the effective modal mass and the mass participation
+ratio.  Given the modal matrix <script type="math/tex">\Phi = [\phi_1 \phi_2 ...]</script>
+and the influence vector <script type="math/tex">r</script>, the modal participation factor
+is <script type="math/tex">\Gamma_i = \phi_i^T M r / (\phi_i^T M \phi_i)</script>.  The
+effective modal mass is then <script type="math/tex">m_{eff,i} = \Gamma_i^2
+(\phi_i^T M \phi_i) = (\phi_i^T M r)^2 / (\phi_i^T M \phi_i)</script>,
+and the modal participation ratio is <script type="math/tex">P_i = 100 m_{eff,i} /
+(r^T M r)</script>.  The mass matrix must be symmetric positive definite.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th>Type</th>
+<th>Intent</th><th>Optional</th>        <th>Attributes</th>
+        <th></th>
+        <th>Name</th>
+        <th></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" ></span>
+              real(kind=real64),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:,:)
+            </td>
+            <td>::</td>
+            <td><strong>mass</strong></td>
+            <td>
+                <p>The N-by-N mass matrix.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" ></span>
+              real(kind=real64),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:,:)
+            </td>
+            <td>::</td>
+            <td><strong>modal</strong></td>
+            <td>
+                <p>The N-by-L modal matrix, where L is less than or equal to N.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" ></span>
+              real(kind=real64),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>r</strong></td>
+            <td>
+                <p>The N-element influence vector <script type="math/tex">r</script>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" ></span>
+              real(kind=real64),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>m_effective</strong></td>
+            <td>
+                <p>An L-element array where the effective mass for each mode
+is written.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" ></span>
+              real(kind=real64),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>m_ratio</strong></td>
+            <td>
+                <p>An L-element array where the mass participation ratio for
+each mode will be written.</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private  subroutine modal_mass_sparse(mass, modal, r, m_effective, m_ratio)  
+
+    </h3>
+  <p>Computes the effective modal mass and the mass participation
+ratio.  Given the modal matrix <script type="math/tex">\Phi = [\phi_1 \phi_2 ...]</script>
+and the influence vector <script type="math/tex">r</script>, the modal participation factor
+is <script type="math/tex">\Gamma_i = \phi_i^T M r / (\phi_i^T M \phi_i)</script>.  The
+effective modal mass is then <script type="math/tex">m_{eff,i} = \Gamma_i^2
+(\phi_i^T M \phi_i) = (\phi_i^T M r)^2 / (\phi_i^T M \phi_i)</script>,
+and the modal participation ratio is <script type="math/tex">P_i = 100 m_{eff,i} /
+(r^T M r)</script>.  The mass matrix must be symmetric positive definite.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th>Type</th>
+<th>Intent</th><th>Optional</th>        <th>Attributes</th>
+        <th></th>
+        <th>Name</th>
+        <th></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" ></span>
+              type(csr_matrix),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>mass</strong></td>
+            <td>
+                <p>The N-by-N mass matrix.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" ></span>
+              real(kind=real64),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:,:)
+            </td>
+            <td>::</td>
+            <td><strong>modal</strong></td>
+            <td>
+                <p>The N-by-L modal matrix, where L is less than or equal to N.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" ></span>
+              real(kind=real64),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>r</strong></td>
+            <td>
+                <p>The N-element influence vector <script type="math/tex">r</script>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" ></span>
+              real(kind=real64),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>m_effective</strong></td>
+            <td>
+                <p>An L-element array where the effective mass for each mode
+is written.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" ></span>
+              real(kind=real64),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>m_ratio</strong></td>
+            <td>
+                <p>An L-element array where the mass participation ratio for
+each mode will be written.</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+    </ul>
+  </div>
+
        <div class="panel panel-default">
     <div class="panel-heading codesum">
       <span class="anchor" id="interface-modal_response"></span>
@@ -653,7 +879,7 @@ k=\arg\max_j|\phi_{i,j}|. </script>
           <p class="text-right">
             Documentation generated by 
             <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-30 11:40            </p>
+ on 2026-12-02 11:59            </p>
         </div>
       </div>
       <br>

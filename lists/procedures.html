@@ -148,13 +148,13 @@ on the same DOF accumulate.</p></td>
                </tr>
 			   <tr>
                  <td><a href='..\interface\assignment(=).html'>assignment(=)</a></td>
-                 <td><a href='..\module\dynamics_geometry.html'>dynamics_geometry</a></td>
+                 <td><a href='..\module\dynamics_quaternions.html'>dynamics_quaternions</a></td>
                  <td>Interface</td>
                  <td></td>
                </tr>
 			   <tr>
                  <td><a href='..\interface\assignment(=)~2.html'>assignment(=)</a></td>
-                 <td><a href='..\module\dynamics_quaternions.html'>dynamics_quaternions</a></td>
+                 <td><a href='..\module\dynamics_geometry.html'>dynamics_geometry</a></td>
                  <td>Interface</td>
                  <td></td>
                </tr>
@@ -372,13 +372,13 @@ translation.</p></td>
                </tr>
 			   <tr>
                  <td><a href='..\interface\dot_product.html'>dot_product</a></td>
-                 <td><a href='..\module\dynamics_helper.html'>dynamics_helper</a></td>
+                 <td><a href='..\module\dynamics_quaternions.html'>dynamics_quaternions</a></td>
                  <td>Interface</td>
                  <td></td>
                </tr>
 			   <tr>
                  <td><a href='..\interface\dot_product~2.html'>dot_product</a></td>
-                 <td><a href='..\module\dynamics_quaternions.html'>dynamics_quaternions</a></td>
+                 <td><a href='..\module\dynamics_helper.html'>dynamics_helper</a></td>
                  <td>Interface</td>
                  <td></td>
                </tr>
@@ -603,16 +603,16 @@ of the link origin, <script type="math/tex">\vec{d}</script>, and the joint axis
                </tr>
 			   <tr>
                  <td><a href='..\proc\joint_constraint_count.html'>joint_constraint_count</a></td>
-                 <td><a href='..\module\dynamics_linkage_dynamics.html'>dynamics_linkage_dynamics</a></td>
-                 <td>Function</td>
-                 <td><p>Gets the number of scalar multipliers associated with one joint.</p></td>
-               </tr>
-			   <tr>
-                 <td><a href='..\proc\joint_constraint_count~2.html'>joint_constraint_count</a></td>
                  <td><a href='..\module\dynamics_flexible_joints.html'>dynamics_flexible_joints</a></td>
                  <td>Function</td>
                  <td><p>Return the number of scalar constraints removed by a joint:
 six minus its relative degrees of freedom. Unknown types return zero.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='..\proc\joint_constraint_count~2.html'>joint_constraint_count</a></td>
+                 <td><a href='..\module\dynamics_linkage_dynamics.html'>dynamics_linkage_dynamics</a></td>
+                 <td>Function</td>
+                 <td><p>Gets the number of scalar multipliers associated with one joint.</p></td>
                </tr>
 			   <tr>
                  <td><a href='..\proc\joint_degrees_of_freedom.html'>joint_degrees_of_freedom</a></td>
@@ -713,11 +713,17 @@ The logarithmic decrement is calculated as follows.</p><a href="../proc/logarith
                  <td><p>Computes the matrix exponential <script type="math/tex"> e^{A} </script> using a degree-six Padé
 approximant combined with scaling and squaring.  The matrix inverse
 required by the approximant is computed with
-<a>mtx_inverse</a>.</p></td>
+<code>mtx_inverse</code>.</p></td>
                </tr>
 			   <tr>
                  <td><a href='..\interface\modal_excite.html'>modal_excite</a></td>
                  <td><a href='..\module\dynamics_frequency_response.html'>dynamics_frequency_response</a></td>
+                 <td>Interface</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='..\interface\modal_mass.html'>modal_mass</a></td>
+                 <td><a href='..\module\dynamics_modal_analysis.html'>dynamics_modal_analysis</a></td>
                  <td>Interface</td>
                  <td></td>
                </tr>
@@ -787,13 +793,13 @@ k=\arg\max_j|\phi_{i,j}|. </script>
                </tr>
 			   <tr>
                  <td><a href='..\interface\operator(ASTERISK).html'>operator(*)</a></td>
-                 <td><a href='..\module\dynamics_controls.html'>dynamics_controls</a></td>
+                 <td><a href='..\module\dynamics_quaternions.html'>dynamics_quaternions</a></td>
                  <td>Interface</td>
                  <td></td>
                </tr>
 			   <tr>
                  <td><a href='..\interface\operator(ASTERISK)~2.html'>operator(*)</a></td>
-                 <td><a href='..\module\dynamics_quaternions.html'>dynamics_quaternions</a></td>
+                 <td><a href='..\module\dynamics_controls.html'>dynamics_controls</a></td>
                  <td>Interface</td>
                  <td></td>
                </tr>
@@ -1042,7 +1048,7 @@ The output arrays are 1-based, such that <code>den(k+1)</code> holds <script typ
                  <td><a href='..\proc\solve_flexible_transient.html'>solve_flexible_transient</a></td>
                  <td><a href='..\module\dynamics_flexible_body_solvers.html'>dynamics_flexible_body_solvers</a></td>
                  <td>Subroutine</td>
-                 <td><p>Integrate a mesh with a dense, constant reference mass. Prescribed
+                 <td><p>Integrate a mesh with a constant reference mass. Prescribed
 displacements are constant and eliminated from the integration
 equations. The reduced mass must be positive definite. If all
 DOFs are prescribed and there are no joints, return the prescribed
@@ -1211,7 +1217,7 @@ its parent frame.</p><a href="../proc/velocity_transform.html" class="pull-right
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-22 19:41              </p>
+ on 2026-12-01 15:57              </p>
           </div>
         </div>
         <br>

@@ -413,8 +413,8 @@ pure function c2d(sys, sample_time, method) result(rst)
     real(real64), intent(in) :: sample_time
         !! The sample time, which must be positive.
     integer, intent(in), optional :: method
-        !! The discretization method, either [[DISCRETIZE_ZOH]] (the default)
-        !! or [[DISCRETIZE_TUSTIN]].
+        !! The discretization method, either `DISCRETIZE_ZOH` (the default)
+        !! or `DISCRETIZE_TUSTIN`.
     type(discrete_state_space) :: rst
         !! The resulting [[discrete_state_space]].
 
@@ -465,8 +465,8 @@ pure function d2c(sys, method) result(rst)
     type(discrete_state_space), intent(in) :: sys
         !! The discrete-time [[discrete_state_space]] model.
     integer, intent(in), optional :: method
-        !! The discretization method, either [[DISCRETIZE_ZOH]] (the default)
-        !! or [[DISCRETIZE_TUSTIN]].
+        !! The discretization method, either `DISCRETIZE_ZOH` (the default)
+        !! or `DISCRETIZE_TUSTIN`.
     type(state_space) :: rst
         !! The resulting continuous-time [[state_space]] model.
     integer :: method_

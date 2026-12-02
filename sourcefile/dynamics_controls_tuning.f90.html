@@ -426,7 +426,7 @@
 <a id="ln-217" name="ln-217" href="#ln-217"></a><span class="w">    </span><span class="c">!! Applies the [[integral_state_feedback_controller]] to a</span>
 <a id="ln-218" name="ln-218" href="#ln-218"></a><span class="w">    </span><span class="c">!! [[discrete_state_space]] plant model.  The integrator is updated as</span>
 <a id="ln-219" name="ln-219" href="#ln-219"></a><span class="w">    </span><span class="c">!! \(\xi_{k+1} = \xi_k + T_s(y_k - r_k)\), and the inputs, outputs, and</span>
-<a id="ln-220" name="ln-220" href="#ln-220"></a><span class="w">    </span><span class="c">!! augmented state match [[isfc_apply_to_ss_plant]].</span>
+<a id="ln-220" name="ln-220" href="#ln-220"></a><span class="w">    </span><span class="c">!! augmented state match `isfc_apply_to_ss_plant`.</span>
 <a id="ln-221" name="ln-221" href="#ln-221"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">integral_state_feedback_controller</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">this</span><span class="w"></span>
 <a id="ln-222" name="ln-222" href="#ln-222"></a><span class="w">        </span><span class="c">!! The [[integral_state_feedback_controller]] object.</span>
 <a id="ln-223" name="ln-223" href="#ln-223"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="n">discrete_state_space</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">plant</span><span class="w"></span>
@@ -558,7 +558,7 @@
 <a id="ln-349" name="ln-349" href="#ln-349"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">dual</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">dimension</span><span class="p">(:)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="w"></span>
 <a id="ln-350" name="ln-350" href="#ln-350"></a><span class="w">        </span><span class="c">!! The packed gains [vec(K); vec(Ki)].</span>
 <a id="ln-351" name="ln-351" href="#ln-351"></a><span class="w">    </span><span class="k">class</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">args</span><span class="w"></span>
-<a id="ln-352" name="ln-352" href="#ln-352"></a><span class="w">        </span><span class="c">!! A [[plant_data]] object describing the plant.</span>
+<a id="ln-352" name="ln-352" href="#ln-352"></a><span class="w">        </span><span class="c">!! A `plant_data` object describing the plant.</span>
 <a id="ln-353" name="ln-353" href="#ln-353"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">dual</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="w"></span>
 <a id="ln-354" name="ln-354" href="#ln-354"></a><span class="w">        </span><span class="c">!! The cost.</span>
 <a id="ln-355" name="ln-355" href="#ln-355"></a>
@@ -590,7 +590,7 @@
 <a id="ln-381" name="ln-381" href="#ln-381"></a><span class="c">! PLANT CONVERSION</span>
 <a id="ln-382" name="ln-382" href="#ln-382"></a><span class="c">! ------------------------------------------------------------------------------</span>
 <a id="ln-383" name="ln-383" href="#ln-383"></a><span class="k">function </span><span class="n">plant_from_continuous</span><span class="p">(</span><span class="n">sys</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">rst</span><span class="p">)</span><span class="w"></span>
-<a id="ln-384" name="ln-384" href="#ln-384"></a><span class="w">    </span><span class="c">!! Creates a [[plant_data]] object from a continuous-time state-space model.</span>
+<a id="ln-384" name="ln-384" href="#ln-384"></a><span class="w">    </span><span class="c">!! Creates a `plant_data` object from a continuous-time state-space model.</span>
 <a id="ln-385" name="ln-385" href="#ln-385"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">state_space</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">sys</span><span class="w"></span>
 <a id="ln-386" name="ln-386" href="#ln-386"></a><span class="w">        </span><span class="c">!! The continuous-time model.</span>
 <a id="ln-387" name="ln-387" href="#ln-387"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">plant_data</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rst</span><span class="w"></span>
@@ -604,7 +604,7 @@
 <a id="ln-395" name="ln-395" href="#ln-395"></a>
 <a id="ln-396" name="ln-396" href="#ln-396"></a><span class="c">! ------------------------------------------------------------------------------</span>
 <a id="ln-397" name="ln-397" href="#ln-397"></a><span class="k">function </span><span class="n">plant_from_discrete</span><span class="p">(</span><span class="n">sys</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">rst</span><span class="p">)</span><span class="w"></span>
-<a id="ln-398" name="ln-398" href="#ln-398"></a><span class="w">    </span><span class="c">!! Creates a [[plant_data]] object from a discrete-time state-space model.</span>
+<a id="ln-398" name="ln-398" href="#ln-398"></a><span class="w">    </span><span class="c">!! Creates a `plant_data` object from a discrete-time state-space model.</span>
 <a id="ln-399" name="ln-399" href="#ln-399"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">discrete_state_space</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">sys</span><span class="w"></span>
 <a id="ln-400" name="ln-400" href="#ln-400"></a><span class="w">        </span><span class="c">!! The discrete-time model.</span>
 <a id="ln-401" name="ln-401" href="#ln-401"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">plant_data</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rst</span><span class="w"></span>
@@ -1028,7 +1028,7 @@
           <p class="text-right">
             Documentation generated by 
             <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-30 11:40            </p>
+ on 2026-12-02 11:59            </p>
         </div>
       </div>
       <br>
