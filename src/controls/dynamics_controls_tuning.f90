@@ -217,7 +217,7 @@ pure function isfc_apply_to_dss_plant(this, plant) result(rst)
     !! Applies the [[integral_state_feedback_controller]] to a
     !! [[discrete_state_space]] plant model.  The integrator is updated as
     !! \(\xi_{k+1} = \xi_k + T_s(y_k - r_k)\), and the inputs, outputs, and
-    !! augmented state match [[isfc_apply_to_ss_plant]].
+    !! augmented state match `isfc_apply_to_ss_plant`.
     class(integral_state_feedback_controller), intent(in) :: this
         !! The [[integral_state_feedback_controller]] object.
     class(discrete_state_space), intent(in) :: plant
@@ -349,7 +349,7 @@ function isf_objective(x, args) result(f)
     type(dual), intent(in), dimension(:) :: x
         !! The packed gains [vec(K); vec(Ki)].
     class(*), intent(in), optional :: args
-        !! A [[plant_data]] object describing the plant.
+        !! A `plant_data` object describing the plant.
     type(dual) :: f
         !! The cost.
 
@@ -381,7 +381,7 @@ end function
 ! PLANT CONVERSION
 ! ------------------------------------------------------------------------------
 function plant_from_continuous(sys) result(rst)
-    !! Creates a [[plant_data]] object from a continuous-time state-space model.
+    !! Creates a `plant_data` object from a continuous-time state-space model.
     type(state_space), intent(in) :: sys
         !! The continuous-time model.
     type(plant_data) :: rst
@@ -395,7 +395,7 @@ end function
 
 ! ------------------------------------------------------------------------------
 function plant_from_discrete(sys) result(rst)
-    !! Creates a [[plant_data]] object from a discrete-time state-space model.
+    !! Creates a `plant_data` object from a discrete-time state-space model.
     type(discrete_state_space), intent(in) :: sys
         !! The discrete-time model.
     type(plant_data) :: rst

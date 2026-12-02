@@ -159,6 +159,9 @@ program main
     check = test_modal_response()
     if (.not.check) flag = 3
 
+    check = test_modal_mass()
+    if (.not.check) flag = 220
+
     check = test_beam2d_shape_functions()
     if (.not.check) flag = 4
 

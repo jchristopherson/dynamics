@@ -258,7 +258,7 @@ pure function matrix_exponential(a) result(rst)
     !! Computes the matrix exponential \( e^{A} \) using a degree-six Padé
     !! approximant combined with scaling and squaring.  The matrix inverse
     !! required by the approximant is computed with
-    !! [[mtx_inverse]].
+    !! `mtx_inverse`.
     real(real64), intent(in), dimension(:,:) :: a
         !! The N-by-N matrix.
     real(real64), allocatable, dimension(:,:) :: rst
