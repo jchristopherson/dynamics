@@ -19,6 +19,7 @@ set(dynamics_test_sources
     dynamics_discrete_elements_tests.f90
     dynamics_shell_elements_tests.f90
     dynamics_flexible_bodies_tests.f90
+    dynamics_gmsh_io_tests.f90
 )
 
 # Dependencies
@@ -107,6 +108,12 @@ add_test(
     NAME dynamics_variational_startup_tests
     WORKING_DIRECTORY ${CMAKE_LIBRARY_OUTPUT_DIRECTORY}
     COMMAND $<TARGET_FILE:dynamics_tests> variational-startup
+)
+
+add_test(
+    NAME dynamics_gmsh_io_tests
+    WORKING_DIRECTORY ${CMAKE_LIBRARY_OUTPUT_DIRECTORY}
+    COMMAND $<TARGET_FILE:dynamics_tests> gmsh-io
 )
 
 # Test the C API

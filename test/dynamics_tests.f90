@@ -31,6 +31,7 @@ program main
     use dynamics_discrete_elements_tests
     use dynamics_shell_elements_tests
     use dynamics_flexible_bodies_tests
+    use dynamics_gmsh_io_tests
     implicit none
 
     ! Variables
@@ -99,6 +100,14 @@ program main
             end if
             if (selection == "generalized-alpha") then
                 if (.not.test_generalized_alpha_integrator()) stop 152
+                stop
+            end if
+            if (selection == "gmsh-io") then
+                if (.not.test_gmsh_v2_mesh()) stop 240
+                if (.not.test_gmsh_v4_mesh()) stop 241
+                if (.not.test_gmsh_structural_truss()) stop 242
+                if (.not.test_gmsh_flexible_beam()) stop 243
+                if (.not.test_vtu_output()) stop 244
                 stop
             end if
         end block
@@ -692,6 +701,21 @@ program main
 
     check = test_fixed_and_planar_prismatic_joints()
     if (.not.check) flag = 139
+
+    check = test_gmsh_v2_mesh()
+    if (.not.check) flag = 240
+
+    check = test_gmsh_v4_mesh()
+    if (.not.check) flag = 241
+
+    check = test_gmsh_structural_truss()
+    if (.not.check) flag = 242
+
+    check = test_gmsh_flexible_beam()
+    if (.not.check) flag = 243
+
+    check = test_vtu_output()
+    if (.not.check) flag = 244
 
     ! End
     if (flag /= 0) stop flag
