@@ -19,6 +19,9 @@ module dynamics_gmsh_io_tests
         structural_gmsh_model
     use dynamics_gmsh_flexible, only : flexible_gmsh_importer
     use dynamics_flexible_assembly, only : finite_element_mesh
+    use dynamics_flexible_body_types, only : fe_node
+    use dynamics_flexible_discrete_elements, only : flexible_spring_element, &
+        flexible_point_mass_element
     implicit none
     private
     public :: test_gmsh_v2_mesh
@@ -26,6 +29,7 @@ module dynamics_gmsh_io_tests
     public :: test_gmsh_structural_truss
     public :: test_gmsh_flexible_beam
     public :: test_vtu_output
+    public :: test_vtu_flexible_output
 
 contains
 ! ------------------------------------------------------------------------------
@@ -258,6 +262,41 @@ contains
         open(newunit = ios, file = "gmsh_io_vtu.msh", status = "old")
         close(ios, status = "delete")
         open(newunit = ios, file = "gmsh_io_vtu.vtu", status = "old")
+        close(ios, status = "delete")
+    end function
+
+! ------------------------------------------------------------------------------
+    function test_vtu_flexible_output() result(ok)
+        !! Writes a VTU file directly from a flexible-body mesh.  A spring
+        !! becomes a line cell and a point mass becomes a vertex cell, using
+        !! zero-based node-table positions and the supplied group tags.
+        logical :: ok
+            !! Set to true if the test passes.
+        type(finite_element_mesh) :: mesh
+            !! The flexible-body mesh.
+        type(vtu_grid) :: grid
+            !! The VTU grid.
+        real(real64), dimension(3,3) :: mass
+            !! The point mass inertia.
+        integer :: ios
+            !! The file unit used to delete the temporary file.
+
+        mass = 0.0d0
+        mesh = finite_element_mesh(3, 2)
+        mesh%nodes = [fe_node(1, [0.0d0, 0.0d0, 0.0d0]), fe_node(2, [1.0d0, 0.0d0, 0.0d0]), &
+            fe_node(3, [2.0d0, 0.0d0, 0.0d0])]
+        call mesh%assign_element(1, flexible_spring_element(3, 2, 10.0d0))
+        call mesh%assign_element(2, flexible_point_mass_element(2, 1.0d0, mass))
+        call grid%initialize(mesh, [7, 9])
+        ok = grid%point_count() == 3 .and. grid%cell_count() == 2
+        call grid%write_file("gmsh_io_flexible.vtu")
+
+        ok = ok .and. file_contains("gmsh_io_flexible.vtu", 'NumberOfPoints="3" NumberOfCells="2"')
+        ok = ok .and. file_contains("gmsh_io_flexible.vtu", "2 1")
+        ok = ok .and. file_contains("gmsh_io_flexible.vtu", "3 1")
+        ok = ok .and. file_contains("gmsh_io_flexible.vtu", "7 9")
+
+        open(newunit = ios, file = "gmsh_io_flexible.vtu", status = "old")
         close(ios, status = "delete")
     end function
 end module

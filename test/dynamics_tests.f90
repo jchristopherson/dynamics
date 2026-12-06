@@ -108,6 +108,7 @@ program main
                 if (.not.test_gmsh_structural_truss()) stop 242
                 if (.not.test_gmsh_flexible_beam()) stop 243
                 if (.not.test_vtu_output()) stop 244
+                if (.not.test_vtu_flexible_output()) stop 245
                 stop
             end if
         end block
@@ -716,6 +717,9 @@ program main
 
     check = test_vtu_output()
     if (.not.check) flag = 244
+
+    check = test_vtu_flexible_output()
+    if (.not.check) flag = 245
 
     ! End
     if (flag /= 0) stop flag

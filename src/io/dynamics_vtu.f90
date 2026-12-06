@@ -18,6 +18,7 @@ module dynamics_vtu
     !! can be opened as a single time series in ParaView.
     use iso_fortran_env
     use dynamics_gmsh, only : gmsh_mesh, gmsh_element
+    use dynamics_flexible_assembly, only : finite_element_mesh
     implicit none
     private
     public :: vtu_grid
@@ -35,9 +36,10 @@ module dynamics_vtu
 
 ! ------------------------------------------------------------------------------
     type :: vtu_grid
-        !! An unstructured grid built from a [[gmsh_mesh]] that can carry point
-        !! and cell fields.  Gmsh linear element types are converted to their
-        !! VTK equivalents.  Higher-order element types are not supported.
+        !! An unstructured grid built from a [[gmsh_mesh]] or a
+        !! [[finite_element_mesh]] that can carry point and cell fields.  Gmsh
+        !! linear element types are converted to their VTK equivalents.
+        !! Higher-order element types are not supported.
         private
         real(real64), allocatable, dimension(:,:) :: points
             !! The point coordinates, one column per point.
@@ -56,7 +58,9 @@ module dynamics_vtu
         type(vtu_field), allocatable, dimension(:) :: cell_fields
             !! The cell fields.
     contains
-        procedure, public :: initialize => grid_initialize
+        procedure, private :: grid_initialize
+        procedure, private :: grid_initialize_flexible
+        generic, public :: initialize => grid_initialize, grid_initialize_flexible
         procedure, public :: add_point_field => grid_add_point_field
         procedure, public :: add_cell_field => grid_add_cell_field
         procedure, public :: clear_fields => grid_clear_fields
@@ -146,6 +150,7 @@ contains
 
         npts = mesh%node_count()
         ncells = mesh%element_count()
+        call grid_reset(this)
 
         allocate(this%points(3, npts))
         do i = 1, npts
@@ -177,7 +182,91 @@ contains
             cursor = cursor + nn
             this%ends(i) = cursor
         end do
+    end subroutine
 
+! ------------------------------------------------------------------------------
+    subroutine grid_initialize_flexible(this, mesh, physical_tags)
+        !! Builds the grid from a flexible-body mesh.  Each node becomes a
+        !! point, in node table order, and each element becomes a cell: a
+        !! one-node element (such as a point mass) is written as a vertex and
+        !! a two-node element (a beam, spring or damper) as a line.  The
+        !! `element_id` cell data holds the element's position in the mesh.
+        !! Joints are not written.  An error stop condition is triggered if an
+        !! element has any other node count.
+        class(vtu_grid), intent(inout) :: this
+            !! The grid.
+        type(finite_element_mesh), intent(in) :: mesh
+            !! The mesh.  Every element slot must be populated.
+        integer(int32), intent(in), optional, dimension(:) :: physical_tags
+            !! An optional group tag for each element, written as the
+            !! `physical_tag` cell data.  Zero is written if not supplied.
+        integer :: i
+            !! Loop counter over nodes and cells.
+        integer :: npts
+            !! The number of points.
+        integer :: ncells
+            !! The number of cells.
+        integer :: total
+            !! The total number of connectivity entries.
+        integer(int64) :: cursor
+            !! The running connectivity position.
+        integer, allocatable, dimension(:) :: nodes
+            !! The node positions of the current element.
+
+        npts = 0
+        if (allocated(mesh%nodes)) npts = size(mesh%nodes)
+        ncells = 0
+        if (allocated(mesh%elements)) ncells = size(mesh%elements)
+        if (present(physical_tags)) then
+            if (size(physical_tags) /= ncells) error stop "One physical tag per element is required."
+        end if
+        call grid_reset(this)
+
+        allocate(this%points(3, npts))
+        do i = 1, npts
+            this%points(:, i) = mesh%nodes(i)%coordinates
+        end do
+
+        allocate(this%cell_types(ncells), this%physical_tags(ncells), &
+            this%element_ids(ncells), this%ends(ncells))
+        total = 0
+        do i = 1, ncells
+            if (.not.allocated(mesh%elements(i)%element)) error stop "Unpopulated mesh element slot."
+            total = total + mesh%elements(i)%element%node_count()
+        end do
+        allocate(this%connectivity(total))
+
+        cursor = 0
+        do i = 1, ncells
+            nodes = mesh%elements(i)%element%node_connectivity()
+            select case (size(nodes))
+            case (1)
+                this%cell_types(i) = 1
+            case (2)
+                this%cell_types(i) = 3
+            case default
+                error stop "Unsupported element node count for VTU output."
+            end select
+            this%connectivity(cursor + 1:cursor + size(nodes)) = nodes - 1
+            cursor = cursor + size(nodes)
+            this%ends(i) = cursor
+            this%element_ids(i) = i
+        end do
+        this%physical_tags = 0
+        if (present(physical_tags)) this%physical_tags = physical_tags
+    end subroutine
+
+! ------------------------------------------------------------------------------
+    subroutine grid_reset(this)
+        !! Releases all geometry and fields so the grid can be rebuilt.
+        class(vtu_grid), intent(inout) :: this
+            !! The grid.
+        if (allocated(this%points)) deallocate(this%points)
+        if (allocated(this%connectivity)) deallocate(this%connectivity)
+        if (allocated(this%ends)) deallocate(this%ends)
+        if (allocated(this%cell_types)) deallocate(this%cell_types)
+        if (allocated(this%physical_tags)) deallocate(this%physical_tags)
+        if (allocated(this%element_ids)) deallocate(this%element_ids)
         if (allocated(this%point_fields)) deallocate(this%point_fields)
         if (allocated(this%cell_fields)) deallocate(this%cell_fields)
     end subroutine
