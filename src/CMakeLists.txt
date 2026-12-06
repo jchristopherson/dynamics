@@ -44,6 +44,10 @@ set(DYNAMICS_SOURCES
     ${dir}/flexible_bodies/dynamics_flexible_discrete_elements.f90
     ${dir}/flexible_bodies/dynamics_flexible_joints.f90
     ${dir}/flexible_bodies/dynamics_boundary_conditions.f90
+    ${dir}/io/dynamics_gmsh.f90
+    ${dir}/io/dynamics_vtu.f90
+    ${dir}/io/dynamics_gmsh_flexible.f90
+    ${dir}/io/dynamics_gmsh_structural.f90
 )
 
 # C API

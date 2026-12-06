@@ -185,6 +185,28 @@ moduli are stress, and density is mass per reference volume.</p></td>
 Plucker line coordinates.</p><a href="../module/dynamics_geometry.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 <!---->			   <tr class="active">
+                 <td><a href='..\module\dynamics_gmsh.html'>dynamics_gmsh</a></td>
+                 <td><a href='..\sourcefile\dynamics_gmsh.f90.html'>dynamics_gmsh.f90</a></td>
+                 <td><p>Reads Gmsh mesh files written in the ASCII MSH 2.2 or MSH 4.1 formats.</p><a href="../module/dynamics_gmsh.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+<!--active-->			   <tr class="">
+                 <td><a href='..\module\dynamics_gmsh_flexible.html'>dynamics_gmsh_flexible</a></td>
+                 <td><a href='..\sourcefile\dynamics_gmsh_flexible.f90.html'>dynamics_gmsh_flexible.f90</a></td>
+                 <td><p>Builds flexible-body finite element meshes from a <a href="..\type\gmsh_mesh.html">gmsh_mesh</a>.  Each
+Gmsh physical tag is bound to an element property (a beam, spring,
+damper, or point mass) by a <a href="..\type\flexible_gmsh_importer.html">flexible_gmsh_importer</a>.  The importer
+owns the materials used by its beams, so it must outlive any mesh it
+builds.</p></td>
+               </tr>
+<!---->			   <tr class="active">
+                 <td><a href='..\module\dynamics_gmsh_structural.html'>dynamics_gmsh_structural</a></td>
+                 <td><a href='..\sourcefile\dynamics_gmsh_structural.f90.html'>dynamics_gmsh_structural.f90</a></td>
+                 <td><p>Builds structural finite element models from a <a href="..\type\gmsh_mesh.html">gmsh_mesh</a>.  Each
+Gmsh physical tag is bound to an element definition by a
+<a href="..\type\structural_gmsh_importer.html">structural_gmsh_importer</a>.  A <a href="..\type\structural_gmsh_model.html">structural_gmsh_model</a> contains only
+the Gmsh nodes referenced by a configured element, in Gmsh node order.</p></td>
+               </tr>
+<!--active-->			   <tr class="">
                  <td><a href='..\module\dynamics_graph.html'>dynamics_graph</a></td>
                  <td><a href='..\sourcefile\dynamics_graph.f90.html'>dynamics_graph.f90</a></td>
                  <td><p>Provides a lightweight, undirected multigraph container along with the
@@ -192,34 +214,34 @@ traversal utilities required to analyze the topology of closed-loop
 mechanisms.  Vertices are represented by integer indices, and edges are
 stored in a simple allocatable array.</p></td>
                </tr>
-<!--active-->			   <tr class="">
+<!---->			   <tr class="active">
                  <td><a href='..\module\dynamics_helper.html'>dynamics_helper</a></td>
                  <td><a href='..\sourcefile\dynamics_helper.f90.html'>dynamics_helper.f90</a></td>
                  <td></td>
                </tr>
-<!---->			   <tr class="active">
+<!--active-->			   <tr class="">
                  <td><a href='..\module\dynamics_joints.html'>dynamics_joints</a></td>
                  <td><a href='..\sourcefile\dynamics_joints.f90.html'>dynamics_joints.f90</a></td>
                  <td><p>Provides types and routines describing the kinematic joints that connect
 the links of a mechanism.</p></td>
                </tr>
-<!--active-->			   <tr class="">
+<!---->			   <tr class="active">
                  <td><a href='..\module\dynamics_kinematics.html'>dynamics_kinematics</a></td>
                  <td><a href='..\sourcefile\dynamics_kinematics.f90.html'>dynamics_kinematics.f90</a></td>
                  <td></td>
                </tr>
-<!---->			   <tr class="active">
+<!--active-->			   <tr class="">
                  <td><a href='..\module\dynamics_linear_structural_solvers.html'>dynamics_linear_structural_solvers</a></td>
                  <td><a href='..\sourcefile\dynamics_linear_structural_solvers.f90.html'>dynamics_linear_structural_solvers.f90</a></td>
                  <td><p>Advances a linear structural system with the generalized-alpha method.
 Dense and CSR integrators solve the semidiscrete equation</p><a href="../module/dynamics_linear_structural_solvers.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
-<!--active-->			   <tr class="">
+<!---->			   <tr class="active">
                  <td><a href='..\module\dynamics_linkage.html'>dynamics_linkage</a></td>
                  <td><a href='..\sourcefile\dynamics_linkage.f90.html'>dynamics_linkage.f90</a></td>
                  <td></td>
                </tr>
-<!---->			   <tr class="active">
+<!--active-->			   <tr class="">
                  <td><a href='..\module\dynamics_linkage_dynamics.html'>dynamics_linkage_dynamics</a></td>
                  <td><a href='..\sourcefile\dynamics_linkage_dynamics.f90.html'>dynamics_linkage_dynamics.f90</a></td>
                  <td><p>Provides a maximal-coordinate dynamics adapter for serial and parallel
@@ -227,17 +249,17 @@ linkages. Link mass properties and joint attachment frames are converted
 into the rigid bodies and holonomic constraints required by the
 variational integrator.</p></td>
                </tr>
-<!--active-->			   <tr class="">
+<!---->			   <tr class="active">
                  <td><a href='..\module\dynamics_maps.html'>dynamics_maps</a></td>
                  <td><a href='..\sourcefile\dynamics_maps.f90.html'>dynamics_maps.f90</a></td>
                  <td></td>
                </tr>
-<!---->			   <tr class="active">
+<!--active-->			   <tr class="">
                  <td><a href='..\module\dynamics_modal_analysis.html'>dynamics_modal_analysis</a></td>
                  <td><a href='..\sourcefile\dynamics_modal_analysis.f90.html'>dynamics_modal_analysis.f90</a></td>
                  <td></td>
                </tr>
-<!--active-->			   <tr class="">
+<!---->			   <tr class="active">
                  <td><a href='..\module\dynamics_parallel_linkage.html'>dynamics_parallel_linkage</a></td>
                  <td><a href='..\sourcefile\dynamics_parallel_linkage.f90.html'>dynamics_parallel_linkage.f90</a></td>
                  <td><p>Provides types supporting the kinematic analysis of closed-loop, or
@@ -247,28 +269,28 @@ spanning tree of that graph supplies the transformation path to each
 link, and the edges excluded from the tree define the loop-closure
 constraints that must be satisfied by any valid configuration.</p></td>
                </tr>
-<!---->			   <tr class="active">
+<!--active-->			   <tr class="">
                  <td><a href='..\module\dynamics_quaternions.html'>dynamics_quaternions</a></td>
                  <td><a href='..\sourcefile\dynamics_quaternions.f90.html'>dynamics_quaternions.f90</a></td>
                  <td></td>
                </tr>
-<!--active-->			   <tr class="">
+<!---->			   <tr class="active">
                  <td><a href='..\module\dynamics_rigid_bodies.html'>dynamics_rigid_bodies</a></td>
                  <td><a href='..\sourcefile\dynamics_rigid_bodies.f90.html'>dynamics_rigid_bodies.f90</a></td>
                  <td></td>
                </tr>
-<!---->			   <tr class="active">
+<!--active-->			   <tr class="">
                  <td><a href='..\module\dynamics_rotation.html'>dynamics_rotation</a></td>
                  <td><a href='..\sourcefile\dynamics_rotation.f90.html'>dynamics_rotation.f90</a></td>
                  <td></td>
                </tr>
-<!--active-->			   <tr class="">
+<!---->			   <tr class="active">
                  <td><a href='..\module\dynamics_shell_elements.html'>dynamics_shell_elements</a></td>
                  <td><a href='..\sourcefile\dynamics_shell_elements.f90.html'>dynamics_shell_elements.f90</a></td>
                  <td><p>Flat, three-dimensional shell elements with six degrees of freedom per
 node.</p><a href="../module/dynamics_shell_elements.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
-<!---->			   <tr class="active">
+<!--active-->			   <tr class="">
                  <td><a href='..\module\dynamics_solver_reporting.html'>dynamics_solver_reporting</a></td>
                  <td><a href='..\sourcefile\dynamics_solver_reporting.f90.html'>dynamics_solver_reporting.f90</a></td>
                  <td><p>Provides mechanisms for reporting solver status. Reporting is optional:
@@ -276,29 +298,29 @@ every progress callback is an optional argument, and solvers do no
 reporting work when it is omitted. Static solvers report accepted
 nonlinear iterates, while time-history solvers report completed steps.</p></td>
                </tr>
-<!--active-->			   <tr class="">
+<!---->			   <tr class="active">
                  <td><a href='..\module\dynamics_stability.html'>dynamics_stability</a></td>
                  <td><a href='..\sourcefile\dynamics_stability.f90.html'>dynamics_stability.f90</a></td>
                  <td></td>
                </tr>
-<!---->			   <tr class="active">
+<!--active-->			   <tr class="">
                  <td><a href='..\module\dynamics_structural.html'>dynamics_structural</a></td>
                  <td><a href='..\sourcefile\dynamics_structural.f90.html'>dynamics_structural.f90</a></td>
                  <td></td>
                </tr>
-<!--active-->			   <tr class="">
+<!---->			   <tr class="active">
                  <td><a href='..\module\dynamics_system_id.html'>dynamics_system_id</a></td>
                  <td><a href='..\sourcefile\dynamics_system_id.f90.html'>dynamics_system_id.f90</a></td>
                  <td></td>
                </tr>
-<!---->			   <tr class="active">
+<!--active-->			   <tr class="">
                  <td><a href='..\module\dynamics_truss_elements.html'>dynamics_truss_elements</a></td>
                  <td><a href='..\sourcefile\dynamics_truss_elements.f90.html'>dynamics_truss_elements.f90</a></td>
                  <td><p>Two-node, axial-only planar and spatial truss elements.
 Each node carries only translational degrees of freedom. The global
 stiffness of a member of length L and unit direction n is</p><a href="../module/dynamics_truss_elements.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
-<!--active-->			   <tr class="">
+<!---->			   <tr class="active">
                  <td><a href='..\module\dynamics_variational_integrators.html'>dynamics_variational_integrators</a></td>
                  <td><a href='..\sourcefile\dynamics_variational_integrators.f90.html'>dynamics_variational_integrators.f90</a></td>
                  <td><p>Provides a maximal-coordinate variational integrator for constrained
@@ -306,10 +328,18 @@ rigid-body systems. The implementation follows the discrete
 Euler-Lagrange equations and graph factorization described by Brudigam,
 Sosnowski, Manchester, and Hirche (2023).</p><a href="../module/dynamics_variational_integrators.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
-<!---->			   <tr class="active">
+<!--active-->			   <tr class="">
                  <td><a href='..\module\dynamics_vibrations.html'>dynamics_vibrations</a></td>
                  <td><a href='..\sourcefile\dynamics_vibrations.f90.html'>dynamics_vibrations.f90</a></td>
                  <td></td>
+               </tr>
+<!---->			   <tr class="active">
+                 <td><a href='..\module\dynamics_vtu.html'>dynamics_vtu</a></td>
+                 <td><a href='..\sourcefile\dynamics_vtu.f90.html'>dynamics_vtu.f90</a></td>
+                 <td><p>Writes ParaView-compatible XML files.  A <a href="..\type\vtu_grid.html">vtu_grid</a> holds a mesh and
+any number of point and cell fields, and writes them to an ASCII
+<code>.vtu</code> file.  A <a href="..\type\pvd_collection.html">pvd_collection</a> groups <code>.vtu</code> files by time so they
+can be opened as a single time series in ParaView.</p></td>
                </tr>
 <!--active-->			 </tbody></table>
              
@@ -327,7 +357,7 @@ Sosnowski, Manchester, and Hirche (2023).</p><a href="../module/dynamics_variati
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-01 15:57              </p>
+ on 2026-12-06 13:07              </p>
           </div>
         </div>
         <br>

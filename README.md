@@ -38,6 +38,7 @@ See the subdirectory READMEs for detailed module descriptions, code examples, an
 - [Controls](src/controls/README.md) — state-space models, transfer functions, and PID control.
 - [Flexible Bodies](src/flexible_bodies/README.md) — Euler-Bernoulli and [Timoshenko beams](src/flexible_bodies/README.md#timoshenko-beam), material models, and mesh assembly.
 - [Frequency Analysis](src/frequency/README.md) — modal analysis, frequency response, and nonlinear sweeps.
+- [Input/Output](src/io/README.md) — Gmsh mesh import and ParaView output, with a [Gmsh-to-ParaView MEMS modal analysis](src/io/README.md#mems-modal-example).
 - [Rigid Bodies and Mechanisms](src/rigid_bodies/README.md) — serial and closed-loop kinematics and linkage dynamics.
 - [Solvers](src/solvers/README.md) — structural and flexible-body integration and constrained rigid-body integration.
 - [Structural Analysis](src/structural/README.md) — beam, truss, shell, and discrete elements.

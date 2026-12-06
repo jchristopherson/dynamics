@@ -6,14 +6,18 @@ program flexible_linkage_example
         linear_elastic_isotropic_material, nodal_condition, flexible_joint, REVOLUTE_JOINT, &
         flexible_spring_element, flexible_damper_element, flexible_point_mass_element, &
         DOF_UX, DOF_UY, DOF_UZ, DOF_RX, DOF_RY, DOF_RZ, flexible_transient_settings, &
-        solve_flexible_transient, FLEXIBLE_KENNEDY_CARPENTER_5, FLEXIBLE_BDF, DIFFEQ_QUASI_NEWTON_SOLVE
+        solve_flexible_transient, FLEXIBLE_KENNEDY_CARPENTER_5, FLEXIBLE_BDF, DIFFEQ_QUASI_NEWTON_SOLVE, &
+        vtu_grid, pvd_collection, flexible_displacement_field
     use fplot_core, only : multiplot, plot_2d, legend, GNUPLOT_TERMINAL_PNG, CLR_BLUE, CLR_RED
     implicit none
 
     integer, parameter :: nsamples = 251
+    integer, parameter :: frame_stride = 5
+    character(len=*), parameter :: output_dir = "examples/paraview/"
     integer, parameter, dimension(6) :: components = [DOF_UX, DOF_UY, DOF_UZ, DOF_RX, DOF_RY, DOF_RZ]
     integer, parameter, dimension(3) :: translations = [DOF_UX, DOF_UY, DOF_UZ]
     integer, parameter, dimension(2,3) :: beam_nodes = reshape([1, 2, 3, 4, 5, 6], [2,3])
+    integer, parameter, dimension(6) :: element_groups = [1, 1, 1, 2, 3, 4]
     real(real64), parameter :: pi = acos(-1.0d0)
     real(real64), parameter :: base_release = 25.0d0*pi/180.0d0
     real(real64), parameter :: tip_release = -10.0d0*pi/180.0d0
@@ -36,6 +40,11 @@ program flexible_linkage_example
     type(plot_2d) :: hinge_plot
     type(plot_2d) :: extension_plot
     class(legend), pointer :: hinge_legend
+    type(vtu_grid) :: grid
+    type(pvd_collection) :: series
+    character(len=64) :: frame_file
+    real(real64), dimension(3,7) :: nodal_displacement
+    real(real64), dimension(3,7) :: nodal_velocity
     real(real64), dimension(3,3) :: tip_inertia
     real(real64), dimension(3) :: elbow
     real(real64), dimension(3) :: chord
@@ -125,6 +134,22 @@ program flexible_linkage_example
     if (.not.all(ieee_is_finite(extension))) error stop "Nonfinite linkage extension"
     print "(A,ES10.3)", "Maximum sampled joint position residual: ", max_drift
     print "(A,F8.3,A)", "Peak damper power dissipation: ", peak_power, " W"
+
+    ! Open examples/paraview/flexible_linkage.pvd and apply Warp By Vector
+    ! on "displacement" to animate the deformed linkage.
+    call grid%initialize(mesh, element_groups)
+    do i = 1, nsamples, frame_stride
+        call flexible_displacement_field(mesh, q(:,i), nodal_displacement)
+        call flexible_displacement_field(mesh, v(:,i), nodal_velocity)
+        call grid%clear_fields()
+        call grid%add_point_field("displacement", nodal_displacement)
+        call grid%add_point_field("velocity", nodal_velocity)
+        write(frame_file, "(A,I0.4,A)") "flexible_linkage_", i, ".vtu"
+        call grid%write_file(output_dir // trim(frame_file))
+        call series%add_step(times(i), trim(frame_file))
+    end do
+    call series%write_file(output_dir // "flexible_linkage.pvd")
+    print "(A,I0,A)", "Wrote ", series%step_count(), " ParaView frames to " // output_dir // "flexible_linkage.pvd"
 
     call figure%initialize(2, 1, width=1000, height=700)
     call hinge_plot%initialize()

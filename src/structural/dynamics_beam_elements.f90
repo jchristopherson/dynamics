@@ -87,9 +87,10 @@ module dynamics_beam_elements
         type(point) :: orientation_point
             !! A point used to determine the orientation of the beam in 3D
             !! space.  The orientation point is measured relative to the first
-            !! node in the element.  Specifically, the element z axis is assumed
-            !! to be defined by the location of this point relative to the
-            !! location of node 1.
+            !! node in the element.  Specifically, the element z-axis points
+            !! toward this point, and is the component of the vector from node
+            !! 1 to this point that is normal to the element x-axis.  The point
+            !! must not lie on the element axis.
     contains
         procedure, public :: get_dimensionality => b3d_dimensionality
         procedure, public :: get_node_count => b3d_get_node_count
@@ -465,7 +466,7 @@ pure function b2d_stiffness_matrix(this, rule) result(rst)
     rst(6,5) = rst(5,6)
 
     ! Apply the transformation
-    rst = matmul(Tt, matmul(rst, T))
+    rst = matmul(T, matmul(rst, Tt))
 end function
 
 ! ------------------------------------------------------------------------------
@@ -526,7 +527,7 @@ pure function b2d_mass_matrix(this, rule) result(rst)
     rst(6,6) = rst(3,3)
 
     ! Apply the transformation
-    rst = matmul(Tt, matmul(rst, T))
+    rst = matmul(T, matmul(rst, Tt))
 end function
 
 
@@ -554,9 +555,10 @@ pure function b3d_init(mat, area, ixx, iyy, izz, iyz, nd1, nd2, orient) result(r
     class(point), intent(in) :: orient
         !! An orientation node that locates the direction of the element
         !! z-axis.  The orientation point is measured relative to the first
-        !! node in the element.  Specifically, the element z-axis is assumed
-        !! to be defined by the location of this point relative to the
-        !! location of node 1.
+        !! node in the element.  Specifically, the element z-axis points
+        !! toward this point, and is the component of the vector from node 1
+        !! to this point that is normal to the element x-axis.  The point
+        !! must not lie on the element axis.
     type(beam_element_3d) :: rst
         !! The new [[beam_element_3d]] object.
 
@@ -876,16 +878,24 @@ pure function b3d_rotation_matrix(this) result(rst)
         !! The resulting 12-by-12 rotation matrix.
 
     ! Local Variables
-    real(real64) :: i(3), j(3), k(3)
+    real(real64) :: i(3), j(3), k(3), kmag
 
-    ! Define the unit vectors
+    ! Define the unit vectors.  The local z-axis is the component of the
+    ! orientation vector (measured from node 1) normal to the element axis.
     i = [ &
         this%node_2%x - this%node_1%x, &
         this%node_2%y - this%node_1%y, &
         this%node_2%z - this%node_1%z &
     ]
     i = i / norm2(i)
-    k = normal_vector_to_line(this%node_1, this%node_2, this%orientation_point)
+    k = [this%orientation_point%x, this%orientation_point%y, &
+        this%orientation_point%z]
+    k = k - dot_product(k, i) * i
+    kmag = norm2(k)
+    if (kmag <= sqrt(epsilon(kmag)) * norm2([this%orientation_point%x, &
+        this%orientation_point%y, this%orientation_point%z])) &
+        error stop DYN_INVALID_INPUT_ERROR
+    k = k / kmag
     j = [ &
         k(2) * i(3) - k(3) * i(2), &
         k(3) * i(1) - k(1) * i(3), &
@@ -1021,7 +1031,7 @@ pure function b3d_stiffness_matrix(this, rule) result(rst)
     rst(12,12) = rst(6,6)
 
     ! Apply the transformation
-    rst = matmul(Tt, matmul(rst, T))
+    rst = matmul(T, matmul(rst, Tt))
 end function
 
 ! ------------------------------------------------------------------------------
@@ -1087,7 +1097,7 @@ pure function b3d_mass_matrix(this, rule) result(rst)
     end do
 
     ! Apply the transformation
-    rst = matmul(Tt, matmul(rst, T))
+    rst = matmul(T, matmul(rst, Tt))
 end function
 
 ! ------------------------------------------------------------------------------

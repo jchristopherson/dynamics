@@ -757,7 +757,7 @@ contains
         ans(5,6) = -ans(2,3)
         ans(6,5) = ans(5,6)
 
-        ans = matmul(transpose(T), matmul(ans, T))
+        ans = matmul(T, matmul(ans, transpose(T)))
     
         ! Test
         k = e%stiffness_matrix()
@@ -833,7 +833,7 @@ contains
         ans(3,6) = ans(6,3)
         ans(5,6) = ans(6,5)
         ans(6,6) = ans(3,3)
-        ans = matmul(transpose(T), matmul(ans, T))
+        ans = matmul(T, matmul(ans, transpose(T)))
 
         ! Test
         m = e%mass_matrix()
@@ -1575,7 +1575,7 @@ function test_beam3d_stiffness_matrix() result(rst)
     ans(6,12) = ans(12,6)
     ans(8,12) = ans(12,8)
     ans(12,12) = ans(6,6)
-    ans = matmul(transpose(T), matmul(ans, T))
+    ans = matmul(T, matmul(ans, transpose(T)))
 
     ! Compute the matrix
     K = b%stiffness_matrix()
@@ -1612,7 +1612,7 @@ function test_beam3d_bending_stress() result(rst)
     mat = material(modulus, 0.25d0, 1.0d0)
     e = beam_element_3d(mat, area, ixx, iyy, izz, iyz, &
         node(1, 6, 0.0d0, 0.0d0, 0.0d0), &
-        node(2, 6, length, 0.0d0, 0.0d0), point(0.0d0, 0.0d0, -1.0d0))
+        node(2, 6, length, 0.0d0, 0.0d0), point(0.0d0, 0.0d0, 1.0d0))
     displacement = 0.0d0
     displacement(8) = 0.5d0 * ky * length**2
     displacement(12) = ky * length
@@ -1646,7 +1646,7 @@ function test_beam3d_bending_strain() result(rst)
     mat = material(2.0d7, 0.25d0, 1.0d0)
     e = beam_element_3d(mat, 2.5d0, 0.8d0, 1.2d0, 1.6d0, -0.3d0, &
         node(1, 6, 0.0d0, 0.0d0, 0.0d0), &
-        node(2, 6, length, 0.0d0, 0.0d0), point(0.0d0, 0.0d0, -1.0d0))
+        node(2, 6, length, 0.0d0, 0.0d0), point(0.0d0, 0.0d0, 1.0d0))
     displacement = 0.0d0
     displacement(8) = 0.5d0 * ky * length**2
     displacement(12) = ky * length
@@ -1658,6 +1658,104 @@ function test_beam3d_bending_strain() result(rst)
     if (.not.assert(strain, expected, 1.0d-12)) then
         rst = .false.
         print "(A)", "TEST FAILED: test_beam3d_bending_strain -1"
+    end if
+end function
+
+! ------------------------------------------------------------------------------
+function test_beam3d_orientation() result(rst)
+    ! The orientation point is measured relative to node 1, and the local
+    ! z-axis points toward it.  The element is offset from the origin and is
+    ! not of unit length so that neither condition holds by coincidence.
+    logical :: rst
+
+    real(real64), parameter :: tol = 1.0d-12
+    real(real64), allocatable :: t(:,:)
+    type(material) :: mat
+    type(beam_element_3d) :: e
+
+    rst = .true.
+    mat = material(2.0d7, 0.25d0, 1.0d0)
+    e = beam_element_3d(mat, 1.0d0, 1.0d0, 1.0d0, 1.0d0, 0.0d0, &
+        node(1, 6, 10.0d0, 20.0d0, 30.0d0), &
+        node(2, 6, 10.0d0, 24.0d0, 30.0d0), point(3.0d0, 2.0d0, 0.0d0))
+    t = e%rotation_matrix()
+
+    if (.not.assert(t(1:3,1), [0.0d0, 1.0d0, 0.0d0], tol)) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_beam3d_orientation -1"
+    end if
+    if (.not.assert(t(1:3,2), [0.0d0, 0.0d0, 1.0d0], tol)) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_beam3d_orientation -2"
+    end if
+    if (.not.assert(t(1:3,3), [1.0d0, 0.0d0, 0.0d0], tol)) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_beam3d_orientation -3"
+    end if
+end function
+
+! ------------------------------------------------------------------------------
+function test_beam_global_transform() result(rst)
+    ! Stretching an inclined beam along its own axis must produce only an
+    ! axial nodal force of magnitude E A / L, with no shear or moment.
+    ! Reversing the 3D orientation point must not change the global
+    ! stiffness or mass, since it only flips the local y and z axes.
+    logical :: rst
+
+    real(real64), parameter :: tol = 1.0d-10
+    real(real64) :: c
+    real(real64) :: u2(6)
+    real(real64) :: u3(12)
+    real(real64) :: f2(6)
+    real(real64) :: f3(12)
+    real(real64), allocatable :: k(:,:)
+    real(real64), allocatable :: kn(:,:)
+    type(material) :: mat
+    type(beam_element_2d) :: b2
+    type(beam_element_3d) :: b3
+    type(beam_element_3d) :: b3n
+    type(node) :: n1
+    type(node) :: n2
+
+    rst = .true.
+    c = sqrt(0.5d0)
+    mat = material(1.0d0, 0.3d0, 1.0d0)
+
+    ! E A / L = 1 / sqrt(2), split equally between global x and y
+    b2 = beam_element_2d(mat, 1.0d0, 1.0d0, node(1, 3, 0.0d0, 0.0d0, 0.0d0), &
+        node(2, 3, 1.0d0, 1.0d0, 0.0d0))
+    u2 = [0.0d0, 0.0d0, 0.0d0, c, c, 0.0d0]
+    f2 = [-0.5d0, -0.5d0, 0.0d0, 0.5d0, 0.5d0, 0.0d0]
+    if (.not.assert(matmul(b2%stiffness_matrix(), u2), f2, tol)) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_beam_global_transform -1"
+    end if
+
+    n1 = node(1, 6, 0.0d0, 0.0d0, 0.0d0)
+    n2 = node(2, 6, 1.0d0, 1.0d0, 0.0d0)
+    b3 = beam_element_3d(mat, 1.0d0, 3.0d0, 1.0d0, 2.0d0, 0.0d0, n1, n2, &
+        point(0.0d0, 0.0d0, 1.0d0))
+    u3 = 0.0d0
+    u3(7:8) = c
+    f3 = 0.0d0
+    f3(1:2) = -0.5d0
+    f3(7:8) = 0.5d0
+    k = b3%stiffness_matrix()
+    if (.not.assert(matmul(k, u3), f3, tol)) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_beam_global_transform -2"
+    end if
+
+    b3n = beam_element_3d(mat, 1.0d0, 3.0d0, 1.0d0, 2.0d0, 0.0d0, n1, n2, &
+        point(0.0d0, 0.0d0, -1.0d0))
+    kn = b3n%stiffness_matrix()
+    if (.not.assert(k, kn, tol)) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_beam_global_transform -3"
+    end if
+    if (.not.assert(b3%mass_matrix(), b3n%mass_matrix(), tol)) then
+        rst = .false.
+        print "(A)", "TEST FAILED: test_beam_global_transform -4"
     end if
 end function
 
@@ -1685,7 +1783,7 @@ function test_beam3d_internal_results() result(rst)
     mat = material(modulus, 0.25d0, 1.0d0)
     e = beam_element_3d(mat, 2.5d0, ixx, iyy, izz, iyz, &
         node(1, 6, 0.0d0, 0.0d0, 0.0d0), &
-        node(2, 6, length, 0.0d0, 0.0d0), point(0.0d0, 0.0d0, -1.0d0))
+        node(2, 6, length, 0.0d0, 0.0d0), point(0.0d0, 0.0d0, 1.0d0))
     displacement = 0.0d0
     displacement(8) = cy * length**3
     displacement(12) = 3.0d0 * cy * length**2
@@ -1858,7 +1956,7 @@ function test_beam3d_mass_matrix() result(rst)
     ans(6,12) = ans(12,6)
     ans(8,12) = ans(12,8)
     ans(12,12) = ans(6,6)
-    ans = matmul(transpose(T), matmul(ans, T))
+    ans = matmul(T, matmul(ans, transpose(T)))
 
     ! Compute the matrix
     M = b%mass_matrix()
