@@ -51,4 +51,8 @@ module dynamics
     use dynamics_boundary_conditions
     use dynamics_flexible_body_solvers
     use dynamics_solver_reporting
+    use dynamics_vtu
+    use dynamics_gmsh
+    use dynamics_gmsh_structural
+    use dynamics_gmsh_flexible
 end module
