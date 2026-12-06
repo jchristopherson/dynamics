@@ -77,7 +77,8 @@ module dynamics_gmsh_structural
         real(real64) :: inertia(4) = 0.0_real64
             !! The ixx, iyy, izz, and iyz terms of a three-dimensional beam.
         real(real64) :: orient(3) = 0.0_real64
-            !! The orientation point of a three-dimensional beam.
+            !! The orientation point of a three-dimensional beam, measured
+            !! relative to the first node of each element.
         real(real64) :: thickness = 0.0_real64
             !! The shell thickness.
         real(real64) :: scalar = 0.0_real64
@@ -279,7 +280,10 @@ contains
         real(real64), intent(in) :: iyz
             !! The product of area.
         real(real64), intent(in), dimension(3) :: orient
-            !! A point defining the local orientation of the beam.
+            !! A point, measured relative to the first node of each element,
+            !! toward which the local z-axis of the beam points.  Because the
+            !! point is relative, a single direction applies to every element
+            !! with this tag; it must not be parallel to any of the elements.
         type(structural_property) :: prop
             !! The new property.
         prop%tag = tag

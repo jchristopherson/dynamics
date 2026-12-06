@@ -286,6 +286,12 @@ program main
     check = test_beam3d_bending_strain()
     if (.not.check) flag = 127
 
+    check = test_beam3d_orientation()
+    if (.not.check) flag = 246
+
+    check = test_beam_global_transform()
+    if (.not.check) flag = 247
+
     check = test_beam3d_internal_results()
     if (.not.check) flag = 129
 

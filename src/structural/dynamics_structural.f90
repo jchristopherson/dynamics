@@ -1581,7 +1581,7 @@ pure function le_stiffness_matrix(this, rule) result(rst)
     T = this%rotation_matrix()
     Tt = transpose(T)
     rst = e_stiffness_matrix(this, rule)
-    rst = matmul(Tt, matmul(rst, T))
+    rst = matmul(T, matmul(rst, Tt))
 end function
 
 ! ------------------------------------------------------------------------------
@@ -1599,7 +1599,7 @@ pure function le_mass_matrix(this, rule) result(rst)
     T = this%rotation_matrix()
     Tt = transpose(T)
     rst = e_mass_matrix(this, rule)
-    rst = this%area * matmul(Tt, matmul(rst, T))
+    rst = this%area * matmul(T, matmul(rst, Tt))
 end function
 
 ! ------------------------------------------------------------------------------

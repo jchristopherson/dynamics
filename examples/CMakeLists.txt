@@ -285,6 +285,9 @@ target_link_libraries(discrete_controls_example ${PROJECT_NAME} ${FPLOT_LIBRARIE
 add_executable(integral_state_feedback_example integral_state_feedback_example.f90)
 target_link_libraries(integral_state_feedback_example ${PROJECT_NAME} ${FPLOT_LIBRARIES})
 
+# MEMS Modal Example
+add_subdirectory(structural)
+
 if (${BUILD_SHARED_LIBS} AND WIN32)
     add_custom_command(
         TARGET duffing_poincare_example
