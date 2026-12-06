@@ -132,17 +132,16 @@ program example
     integer, parameter :: anchor_tag = 5
     integer, parameter :: gmsh_point = 15
 
-    ! Units follow the uMKS system common in MEMS analysis: micrometers,
-    ! kilograms, seconds, micronewtons, and megapascals.  Working in
-    ! micrometers keeps the rotational and translational stiffness terms of
-    ! the micrometer-scale beams within a few orders of magnitude of each
-    ! other; frequencies remain in rad/s because the time and mass units are
-    ! unchanged.
+    ! Units are micrometers, milligrams, and seconds, with derived units
+    ! of piconewtons for force and pascals for stress.  Using micrometers
+    ! keeps rotational and translational stiffness terms of the
+    ! micrometer-scale beams within a few orders of magnitude of each other.
+    ! Frequencies remain in rad/s because time is measured in seconds.
 
     ! Silicon material properties
-    real(real64), parameter :: modulus = 169.0d3            ! MPa
+    real(real64), parameter :: modulus = 169.0d9            ! Pa
     real(real64), parameter :: poissons_ratio = 0.22d0
-    real(real64), parameter :: density = 2329.0d-18         ! kg/um**3
+    real(real64), parameter :: density = 2329.0d-12         ! mg/um**3
 
     ! Device layer geometry, in micrometers
     real(real64), parameter :: thickness = 20.0d0

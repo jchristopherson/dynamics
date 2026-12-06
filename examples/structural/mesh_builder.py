@@ -7,8 +7,8 @@ flexures that terminate at anchors.  The shuttle and frame are meshed with
 quadrilateral shell elements; the flexures and their connecting tabs and
 trusses are meshed with two-node line elements for 3D beam elements.
 
-Geometry is defined and written in micrometers, consistent with the uMKS
-unit system (um, kg, s, uN, MPa) used by the Fortran example.  Each region is
+Geometry is defined and written in micrometers, consistent with the
+unit system (um, mg, s, pN, Pa) used by the Fortran example.  Each region is
 placed in a physical group whose tag must match the tags in
 mems_modal_example.f90.
 
@@ -159,7 +159,7 @@ def main():
         gmsh.model.mesh.generate(2)
 
         # The reader in dynamics supports ASCII MSH 4.1.  Coordinates remain in
-        # micrometers to match the uMKS units used by the Fortran example.
+        # micrometers to match the units used by the Fortran example.
         gmsh.option.setNumber("Mesh.MshFileVersion", 4.1)
         gmsh.option.setNumber("Mesh.Binary", 0)
         gmsh.write(args.output)
