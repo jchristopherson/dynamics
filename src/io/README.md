@@ -40,7 +40,7 @@ gmsh.write(args.output)
 | 4 | `frame` | Quadrilateral | Shell, 20 &mu;m thick |
 | 5 | `anchor` | Point | Fully clamped node |
 
-The generated mesh, [`mems_device.msh`](../../examples/structural/mems_device.msh), is included with the example and copied to the build's examples directory by CMake; therefore, Python and Gmsh are only required to modify the geometry. To regenerate the mesh, install the Gmsh Python package and run the script. The `--gui` option opens the mesh in the Gmsh viewer.
+The generated mesh, [`mems_device.msh`](../../examples/structural/mems_device.msh), is included with the example and copied to the build's structural examples directory by CMake; therefore, Python and Gmsh are only required to modify the geometry. To regenerate the mesh, install the Gmsh Python package and run the script. The `--gui` option opens the mesh in the Gmsh viewer.
 
 ```txt
 pip install gmsh
@@ -130,8 +130,8 @@ do i = 1, mode_count
 
     call grid%clear_fields()
     call grid%add_point_field("displacement", u)
-    write(vtu_file, "(A, I2.2, A)") "examples/structural/mems_mode_", i, ".vtu"
-    call grid%write_file(trim(vtu_file))
+    write(vtu_file, "(A, I2.2, A)") "mems_mode_", i, ".vtu"
+    call grid%write_file("examples/structural/" // trim(vtu_file))
     call collection%add_step(real(i, real64), trim(vtu_file))
 end do
 call collection%write_file("examples/structural/mems_modes.pvd")
@@ -144,4 +144,11 @@ The `vtu_grid` includes every element of the Gmsh mesh, along with `physical_tag
 3. Color by `displacement` to show its magnitude, or by `physical_tag` to show the regions of the device.
 4. Step through the modes with the time controls; time step $i$ corresponds to mode $i$.
 
-Build with `BUILD_DYNAMICS_EXAMPLES=ON`, then build the `mems_modal_example` target and run it from the build's examples directory. A different mesh file may be supplied as the first command-line argument.
+Build with `BUILD_DYNAMICS_EXAMPLES=ON`, then build the `mems_modal_example` target and run it from the repository root:
+
+```powershell
+cmake --build build --target mems_modal_example
+.\build\examples\structural\mems_modal_example.exe
+```
+
+By default, the program reads `examples/structural/mems_device.msh` and writes the output files to `examples/structural`, relative to the working directory. A different mesh file may be supplied as the first command-line argument.

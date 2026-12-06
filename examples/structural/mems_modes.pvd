@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 <VTKFile type="Collection" version="0.1" byte_order="LittleEndian">
   <Collection>
-    <DataSet timestep=" 1.0000000000000000E+000" group="" part="0" file="examples/structural/mems_mode_01.vtu"/>
-    <DataSet timestep=" 2.0000000000000000E+000" group="" part="0" file="examples/structural/mems_mode_02.vtu"/>
-    <DataSet timestep=" 3.0000000000000000E+000" group="" part="0" file="examples/structural/mems_mode_03.vtu"/>
-    <DataSet timestep=" 4.0000000000000000E+000" group="" part="0" file="examples/structural/mems_mode_04.vtu"/>
-    <DataSet timestep=" 5.0000000000000000E+000" group="" part="0" file="examples/structural/mems_mode_05.vtu"/>
-    <DataSet timestep=" 6.0000000000000000E+000" group="" part="0" file="examples/structural/mems_mode_06.vtu"/>
-    <DataSet timestep=" 7.0000000000000000E+000" group="" part="0" file="examples/structural/mems_mode_07.vtu"/>
-    <DataSet timestep=" 8.0000000000000000E+000" group="" part="0" file="examples/structural/mems_mode_08.vtu"/>
+    <DataSet timestep=" 1.0000000000000000E+000" group="" part="0" file="mems_mode_01.vtu"/>
+    <DataSet timestep=" 2.0000000000000000E+000" group="" part="0" file="mems_mode_02.vtu"/>
+    <DataSet timestep=" 3.0000000000000000E+000" group="" part="0" file="mems_mode_03.vtu"/>
+    <DataSet timestep=" 4.0000000000000000E+000" group="" part="0" file="mems_mode_04.vtu"/>
+    <DataSet timestep=" 5.0000000000000000E+000" group="" part="0" file="mems_mode_05.vtu"/>
+    <DataSet timestep=" 6.0000000000000000E+000" group="" part="0" file="mems_mode_06.vtu"/>
+    <DataSet timestep=" 7.0000000000000000E+000" group="" part="0" file="mems_mode_07.vtu"/>
+    <DataSet timestep=" 8.0000000000000000E+000" group="" part="0" file="mems_mode_08.vtu"/>
   </Collection>
 </VTKFile>

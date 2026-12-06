@@ -116,7 +116,8 @@ program example
     !! PVD collection for viewing in ParaView.
     !!
     !! The mesh file may be supplied as the first command-line argument; the
-    !! default is mems_device.msh in the working directory.
+    !! default is examples/structural/mems_device.msh relative to the
+    !! repository root.
     use iso_fortran_env
     use dynamics
     use linalg, only : eigen
@@ -187,7 +188,7 @@ program example
 
 ! ------------------------------------------------------------------------------
 ! Read the mesh and build the FE model
-    mesh_file = "mems_device.msh"
+    mesh_file = "examples/structural/mems_device.msh"
     if (command_argument_count() > 0) call get_command_argument(1, mesh_file)
     call mesh%read_file(trim(mesh_file))
 
