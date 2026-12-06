@@ -90,7 +90,7 @@
           <li id="statements"><i class="fa fa-list-ol"></i>
             <a data-toggle="tooltip"
                data-placement="bottom" data-html="true"
-               title="<p> 2.8% of total for derived types.</p>Including implementation: 408 statements,  5.1% of total for derived types.">25 statements</a>
+               title="<p> 2.6% of total for derived types.</p>Including implementation: 412 statements,  4.7% of total for derived types.">25 statements</a>
           </li>
 
             <li id="source-file">
@@ -131,8 +131,8 @@
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-iyy">Iyy</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-iyz">Iyz</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-izz">Izz</a>
-            <a class="list-group-item" href="../type/beam_element_3d.html#variable-area~3">area</a>
-            <a class="list-group-item" href="../type/beam_element_3d.html#variable-material">material</a>
+            <a class="list-group-item" href="../type/beam_element_3d.html#variable-area~10">area</a>
+            <a class="list-group-item" href="../type/beam_element_3d.html#variable-material~2">material</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-node_1~2">node_1</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-node_2~2">node_2</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-orientation_point">orientation_point</a>
@@ -181,7 +181,7 @@
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-external_force_vector">external_force_vector</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_dimensionality~2">get_dimensionality</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_dof_per_node~2">get_dof_per_node</a>
-            <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_node~2">get_node</a>
+            <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_node~3">get_node</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_node_count~2">get_node_count</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_node_natural_coordinates">get_node_natural_coordinates</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_terminal_nodes~2">get_terminal_nodes</a>
@@ -230,8 +230,8 @@ element coordinate system.</p>
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-iyy">Iyy</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-iyz">Iyz</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-izz">Izz</a>
-            <a class="list-group-item" href="../type/beam_element_3d.html#variable-area~3">area</a>
-            <a class="list-group-item" href="../type/beam_element_3d.html#variable-material">material</a>
+            <a class="list-group-item" href="../type/beam_element_3d.html#variable-area~10">area</a>
+            <a class="list-group-item" href="../type/beam_element_3d.html#variable-material~2">material</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-node_1~2">node_1</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-node_2~2">node_2</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#variable-orientation_point">orientation_point</a>
@@ -280,7 +280,7 @@ element coordinate system.</p>
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-external_force_vector">external_force_vector</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_dimensionality~2">get_dimensionality</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_dof_per_node~2">get_dof_per_node</a>
-            <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_node~2">get_node</a>
+            <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_node~3">get_node</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_node_count~2">get_node_count</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_node_natural_coordinates">get_node_natural_coordinates</a>
             <a class="list-group-item" href="../type/beam_element_3d.html#boundprocedure-get_terminal_nodes~2">get_terminal_nodes</a>
@@ -386,7 +386,7 @@ element coordinate system.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-area~3"></span>
+              <span class="anchor" id="variable-area~10"></span>
               real(kind=real64),
             </td>
               <td>public</td>
@@ -403,7 +403,7 @@ element coordinate system.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-material"></span>
+              <span class="anchor" id="variable-material~2"></span>
               type(<a href='../type/material.html'>material</a>),
             </td>
               <td>public</td>
@@ -468,9 +468,10 @@ element coordinate system.</p>
             <td>
                 <p>A point used to determine the orientation of the beam in 3D
 space.  The orientation point is measured relative to the first
-node in the element.  Specifically, the element z axis is assumed
-to be defined by the location of this point relative to the
-location of node 1.</p>
+node in the element.  Specifically, the element z-axis points
+toward this point, and is the component of the vector from node
+1 to this point that is normal to the element x-axis.  The point
+must not lie on the element axis.</p>
             </td>
         </tr>
     </tbody>
@@ -640,9 +641,10 @@ location of node 1.</p>
             <td>
                 <p>An orientation node that locates the direction of the element
 z-axis.  The orientation point is measured relative to the first
-node in the element.  Specifically, the element z-axis is assumed
-to be defined by the location of this point relative to the
-location of node 1.</p>
+node in the element.  Specifically, the element z-axis points
+toward this point, and is the component of the vector from node 1
+to this point that is normal to the element x-axis.  The point
+must not lie on the element axis.</p>
             </td>
         </tr>
     </tbody>
@@ -1051,7 +1053,7 @@ the shape function.</p>
   </div>
 
             <div class="panel panel-default">
-    <div class="panel-heading codesum"><span class="anchor" id="boundprocedure-get_node~2"></span><h3>procedure, public :: <strong>get_node</strong>  => b3d_get_node         
+    <div class="panel-heading codesum"><span class="anchor" id="boundprocedure-get_node~3"></span><h3>procedure, public :: <strong>get_node</strong>  => b3d_get_node         
     </h3></div>
     <ul class="list-group">
         <li class="list-group-item">
@@ -1997,7 +1999,7 @@ displacements at the specified natural coordinate.</p>
           <p class="text-right">
             Documentation generated by 
             <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-02 12:00            </p>
+ on 2026-12-06 19:29            </p>
         </div>
       </div>
       <br>

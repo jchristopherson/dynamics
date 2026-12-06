@@ -1028,8 +1028,9 @@ contains
 ! ------------------------------------------------------------------------------
     ! REF: https://en.wikipedia.org/wiki/Distance_from_a_point_to_a_line
     pure function normal_vector_to_line(pt1, pt2, pt) result(rst)
-        !! Computes the normal vector to a line defined by pt1 and pt2 assuming
-        !! some point (pt) not on the line.
+        !! Computes the unit normal vector to a line defined by pt1 and pt2
+        !! assuming some point (pt) not on the line.  The vector is directed
+        !! from pt toward the line.
         class(point), intent(in) :: pt1
             !! The origin point of the line segment.
         class(point), intent(in) :: pt2
@@ -1045,6 +1046,7 @@ contains
         ! Initialization
         a = [pt1%x, pt1%y, pt1%z]
         n = [pt2%x, pt2%y, pt2%z] - a
+        n = n / norm2(n)
         p = [pt%x, pt%y, pt%z]
         amp = a - p
         rst = amp - dot_product(amp, n) * n

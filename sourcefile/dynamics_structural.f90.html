@@ -90,7 +90,7 @@
           <li id="statements"><i class="fa fa-list-ol"></i>
             <a data-toggle="tooltip"
                data-placement="bottom" data-html="true"
-               title=" 7.3% of total for source files.">1020 statements</a>
+               title=" 6.6% of total for source files.">1020 statements</a>
           </li>
 
             <li id="source-file">
@@ -1790,7 +1790,7 @@
 <a id="ln-1581" name="ln-1581" href="#ln-1581"></a><span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">this</span><span class="p">%</span><span class="n">rotation_matrix</span><span class="p">()</span><span class="w"></span>
 <a id="ln-1582" name="ln-1582" href="#ln-1582"></a><span class="w">    </span><span class="n">Tt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">transpose</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"></span>
 <a id="ln-1583" name="ln-1583" href="#ln-1583"></a><span class="w">    </span><span class="n">rst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e_stiffness_matrix</span><span class="p">(</span><span class="n">this</span><span class="p">,</span><span class="w"> </span><span class="n">rule</span><span class="p">)</span><span class="w"></span>
-<a id="ln-1584" name="ln-1584" href="#ln-1584"></a><span class="w">    </span><span class="n">rst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="n">Tt</span><span class="p">,</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="n">rst</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="p">))</span><span class="w"></span>
+<a id="ln-1584" name="ln-1584" href="#ln-1584"></a><span class="w">    </span><span class="n">rst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="n">rst</span><span class="p">,</span><span class="w"> </span><span class="n">Tt</span><span class="p">))</span><span class="w"></span>
 <a id="ln-1585" name="ln-1585" href="#ln-1585"></a><span class="k">end function</span><span class="w"></span>
 <a id="ln-1586" name="ln-1586" href="#ln-1586"></a>
 <a id="ln-1587" name="ln-1587" href="#ln-1587"></a><span class="c">! ------------------------------------------------------------------------------</span>
@@ -1808,7 +1808,7 @@
 <a id="ln-1599" name="ln-1599" href="#ln-1599"></a><span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">this</span><span class="p">%</span><span class="n">rotation_matrix</span><span class="p">()</span><span class="w"></span>
 <a id="ln-1600" name="ln-1600" href="#ln-1600"></a><span class="w">    </span><span class="n">Tt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">transpose</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"></span>
 <a id="ln-1601" name="ln-1601" href="#ln-1601"></a><span class="w">    </span><span class="n">rst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e_mass_matrix</span><span class="p">(</span><span class="n">this</span><span class="p">,</span><span class="w"> </span><span class="n">rule</span><span class="p">)</span><span class="w"></span>
-<a id="ln-1602" name="ln-1602" href="#ln-1602"></a><span class="w">    </span><span class="n">rst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">this</span><span class="p">%</span><span class="n">area</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="n">Tt</span><span class="p">,</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="n">rst</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="p">))</span><span class="w"></span>
+<a id="ln-1602" name="ln-1602" href="#ln-1602"></a><span class="w">    </span><span class="n">rst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">this</span><span class="p">%</span><span class="n">area</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="n">rst</span><span class="p">,</span><span class="w"> </span><span class="n">Tt</span><span class="p">))</span><span class="w"></span>
 <a id="ln-1603" name="ln-1603" href="#ln-1603"></a><span class="k">end function</span><span class="w"></span>
 <a id="ln-1604" name="ln-1604" href="#ln-1604"></a>
 <a id="ln-1605" name="ln-1605" href="#ln-1605"></a><span class="c">! ------------------------------------------------------------------------------</span>
@@ -2025,7 +2025,7 @@
           <p class="text-right">
             Documentation generated by 
             <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-02 12:00            </p>
+ on 2026-12-06 19:29            </p>
         </div>
       </div>
       <br>
