@@ -272,6 +272,15 @@ interface of a flexible element. Concrete types define their DOF
 ordering and force sign convention.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='..\type\flexible_gmsh_importer.html'>flexible_gmsh_importer</a></td>
+                 <td><a href='..\module\dynamics_gmsh_flexible.html'>dynamics_gmsh_flexible</a></td>
+                 <td>None</td>
+                 <td><p>Maps Gmsh physical tags to flexible-body element definitions and
+builds a <a href="..\type\finite_element_mesh.html">finite_element_mesh</a> from a Gmsh mesh.  Every Gmsh node
+becomes a node-table entry in Gmsh node order.  Elements whose
+physical tag has no definition are skipped.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='..\type\flexible_joint.html'>flexible_joint</a></td>
                  <td><a href='..\module\dynamics_flexible_joints.html'>dynamics_flexible_joints</a></td>
                  <td>None</td>
@@ -326,6 +335,18 @@ settings must be finite.</p></td>
                  <td>None</td>
                  <td><p>A container for a frequency response function, or series of frequency
 response functions.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='..\type\gmsh_element.html'>gmsh_element</a></td>
+                 <td><a href='..\module\dynamics_gmsh.html'>dynamics_gmsh</a></td>
+                 <td>None</td>
+                 <td><p>An element read from a Gmsh mesh file.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='..\type\gmsh_mesh.html'>gmsh_mesh</a></td>
+                 <td><a href='..\module\dynamics_gmsh.html'>dynamics_gmsh</a></td>
+                 <td>None</td>
+                 <td><p>A mesh read from a Gmsh file.</p></td>
                </tr>
 			   <tr>
                  <td><a href='..\type\graph.html'>graph</a></td>
@@ -553,6 +574,12 @@ the coordinates are <script type="math/tex">L=(\boldsymbol{v},\boldsymbol{m})</s
                  <td><p>Defines a point in 3D, Cartesian space.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='..\type\pvd_collection.html'>pvd_collection</a></td>
+                 <td><a href='..\module\dynamics_vtu.html'>dynamics_vtu</a></td>
+                 <td>None</td>
+                 <td><p>A time series of <code>.vtu</code> files written as a ParaView collection.</p></td>
+               </tr>
+			   <tr>
                  <td><a href='..\type\quaternion.html'>quaternion</a></td>
                  <td><a href='..\module\dynamics_quaternions.html'>dynamics_quaternions</a></td>
                  <td>None</td>
@@ -637,6 +664,21 @@ implementation takes the form:</p><a href="../type/state_space.html" class="pull
                  <td><a href='..\module\dynamics_solver_reporting.html'>dynamics_solver_reporting</a></td>
                  <td>None</td>
                  <td><p>Describes an accepted iterate of a nonlinear static solver.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='..\type\structural_gmsh_importer.html'>structural_gmsh_importer</a></td>
+                 <td><a href='..\module\dynamics_gmsh_structural.html'>dynamics_gmsh_structural</a></td>
+                 <td>None</td>
+                 <td><p>Maps Gmsh physical tags to structural element definitions.  Elements
+whose physical tag has no definition are skipped.  All elements that
+share a node must agree on its degrees of freedom.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='..\type\structural_gmsh_model.html'>structural_gmsh_model</a></td>
+                 <td><a href='..\module\dynamics_gmsh_structural.html'>dynamics_gmsh_structural</a></td>
+                 <td>None</td>
+                 <td><p>A structural model built from a Gmsh mesh.  Nodes appear in Gmsh
+node order, restricted to the nodes referenced by an element.</p></td>
                </tr>
 			   <tr>
                  <td><a href='..\type\structural_integrator.html'>structural_integrator</a></td>
@@ -748,6 +790,15 @@ bodies. Angular velocities and inertia tensors are expressed in each
 body's frame. Positions, translational velocities, forces, and
 orientations use the world frame.</p></td>
                </tr>
+			   <tr>
+                 <td><a href='..\type\vtu_grid.html'>vtu_grid</a></td>
+                 <td><a href='..\module\dynamics_vtu.html'>dynamics_vtu</a></td>
+                 <td>None</td>
+                 <td><p>An unstructured grid built from a <a href="..\type\gmsh_mesh.html">gmsh_mesh</a> or a
+<a href="..\type\finite_element_mesh.html">finite_element_mesh</a> that can carry point and cell fields.  Gmsh
+linear element types are converted to their VTK equivalents.
+Higher-order element types are not supported.</p></td>
+               </tr>
 			 </tbody></table>
              
         </div>
@@ -764,7 +815,7 @@ orientations use the world frame.</p></td>
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-01 15:57              </p>
+ on 2026-12-06 13:07              </p>
           </div>
         </div>
         <br>
