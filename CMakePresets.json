@@ -15,7 +15,7 @@
                 "CMAKE_Fortran_COMPILER": "gfortran",
                 "CMAKE_BUILD_TYPE": "Debug",
                 "BUILD_SHARED_LIBS": "ON",
-                "BUILD_ELECTROSTATICS_EXAMPLES": "ON",
+                "BUILD_DYNAMICS_EXAMPLES": "ON",
                 "BUILD_TESTING": "ON"
             }
         },
@@ -41,7 +41,7 @@
                 "CMAKE_Fortran_COMPILER": "gfortran",
                 "CMAKE_BUILD_TYPE": "Debug",
                 "BUILD_SHARED_LIBS": "OFF",
-                "BUILD_ELECTROSTATICS_EXAMPLES": "ON",
+                "BUILD_DYNAMICS_EXAMPLES": "ON",
                 "BUILD_TESTING": "ON"
             }
         },
