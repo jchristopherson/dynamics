@@ -59,7 +59,7 @@ endif()
 # Dependencies
 include(FetchContent)
 find_package(OpenMP REQUIRED COMPONENTS Fortran)
-find_package(linalg 3.0 QUIET)
+find_package(linalg 4.0 QUIET)
 find_package(nonlin 3.1 QUIET)
 find_package(fstats 2.0 QUIET)
 find_package(diffeq 3.3 QUIET)
