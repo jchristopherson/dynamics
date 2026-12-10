@@ -13,8 +13,9 @@
 ! fitness for a particular purpose and noninfringement.
 module dynamics_structural
     use iso_fortran_env
-    use linalg, only : csr_matrix, msr_matrix, create_csr_matrix, dense_to_csr, &
-        sort, size, assignment(=), lu_factor, solve_lu, pgmres_solver, matmul
+    use linalg, only : csr_matrix, create_csr_matrix, dense_to_csr, &
+        sort, size, assignment(=), lu_factor, solve_lu, &
+        sparse_lu_factorization, matmul
     use dynamics_error_handling
     use dynamics_geometry
     implicit none
@@ -1758,7 +1759,7 @@ pure function solve_static_system_dense(K, F) result(rst)
 end function
 
 ! ------------------------------------------------------------------------------
-pure function solve_static_system_csr(K, F) result(rst)
+function solve_static_system_csr(K, F) result(rst)
     !! Solves the static system \(K u = f\).
     type(csr_matrix), intent(in) :: K
         !! The N-by-N stiffness matrix.
@@ -1772,9 +1773,8 @@ pure function solve_static_system_csr(K, F) result(rst)
 
     ! Local Variables
     integer :: n, krylov
-    integer, allocatable, dimension(:) :: ju
     real(real64) :: rnorm
-    type(msr_matrix) :: lu
+    type(sparse_lu_factorization) :: solver
 
     ! Input Check
     n = size(K, 1)
@@ -1785,13 +1785,11 @@ pure function solve_static_system_csr(K, F) result(rst)
     ! restarted GMRES iteration converge on the true solution rather than
     ! trusting the incomplete factorization alone.
     krylov = min(n, 50)
-    allocate(ju(n))
-    call lu_factor(K, lu, ju, droptol = epsilon(rnorm))
-    rst = pgmres_solver(K, lu, ju, F, im = krylov, tol = residual_tolerance, &
-        maxits = 200)
+    solver = sparse_lu_factorization(K, droptol = epsilon(rnorm), &
+        tol = residual_tolerance, maxits = 200, im = krylov)
+    rst = solver%solve(F)
 
-    ! GMRES only monitors the preconditioned residual internally, so verify
-    ! the true (unpreconditioned) residual before trusting the result.
+    ! Verify the true (unpreconditioned) residual before returning the solution.
     rnorm = norm2(F - matmul(K, rst)) / max(norm2(F), 1.0d0)
     if (rnorm > residual_tolerance) error stop DYN_CONVERGENCE_ERROR
 end function
