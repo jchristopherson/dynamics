@@ -31,7 +31,7 @@ module dynamics_flexible_body_solvers
     use lapack, only : DGETRF, DGETRS, DPOTRF, DGESVD
     use diffeq, only : ode_container, ggl_container, ode_integrator, ode_callback_error, bdf, rosenbrock, &
         kennedy_carpenter_4, kennedy_carpenter_5, DIFFEQ_FULL_NEWTON_SOLVE, &
-        DIFFEQ_QUASI_NEWTON_SOLVE, DIFFEQ_MODIFIED_NEWTON_SOLVE
+        DIFFEQ_QUASI_NEWTON_SOLVE, DIFFEQ_MODIFIED_NEWTON_SOLVE, DIFFEQ_SPARSE_DIRECT
     implicit none
     private
     public :: flexible_static_settings
@@ -78,6 +78,7 @@ module dynamics_flexible_body_solvers
         logical :: sparse = .false.
             !! Use sparse BDF mass matrices and Newton solves. Only BDF supports
             !! this option; the default dense path supports all integrators.
+            !! Joint-constrained Newton systems use pivoted sparse direct LU.
         integer :: bdf_solver_scheme = DIFFEQ_MODIFIED_NEWTON_SOLVE
             !! For the BDF solver, there are 3 possible solution schemes to
             !! handle the linear system arrising as part of the solution process.
@@ -211,7 +212,8 @@ contains
         !! complete RHS, without assuming a sparsity pattern. Its cost and
         !! storage may be large, especially for GGL systems whose inverse
         !! physical mass can couple otherwise disconnected equations. GGL
-        !! constraint Jacobians and initial rank checks remain dense.
+        !! constraint Jacobians and initial rank checks remain dense. GGL
+        !! Newton systems use pivoted sparse direct LU, which can incur fill.
         !!
         !! Invalid inputs and integration failures cause `error stop`.
         !! Moving supports, state-dependent applied loads and inertia, and
@@ -388,6 +390,13 @@ contains
             call transient_gradient(times(1), state(:n), gradient, ctx)
             if (.not.independent_constraints(gradient)) error stop DYN_CONSTRAINT_ERROR
             call dae%initialize_multipliers(times(1), state, ctx)
+            if (opts%sparse) then
+                ! GGL's algebraic block can cause zero pivots in unpivoted ILUT.
+                select type (solver)
+                class is (bdf)
+                    call solver%set_sparse_solver(DIFFEQ_SPARSE_DIRECT)
+                end select
+            end if
             call solver%solve(dae, times, state, args=ctx)
         end if
 
