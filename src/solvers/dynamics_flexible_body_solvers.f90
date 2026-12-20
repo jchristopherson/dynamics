@@ -29,9 +29,9 @@ module dynamics_flexible_body_solvers
     use linalg, only : csr_matrix, msr_matrix, lu_factor, pgmres_solve, matmul, &
         create_csr_matrix, create_empty_csr_matrix
     use lapack, only : DGETRF, DGETRS, DPOTRF, DGESVD
-    use diffeq, only : ode_container, ggl_container, ode_integrator, bdf, rosenbrock, &
+    use diffeq, only : ode_container, ggl_container, ode_integrator, ode_callback_error, bdf, rosenbrock, &
         kennedy_carpenter_4, kennedy_carpenter_5, DIFFEQ_FULL_NEWTON_SOLVE, &
-        DIFFEQ_QUASI_NEWTON_SOLVE, DIFFEQ_MODIFIED_NEWTON_SOLVE
+        DIFFEQ_QUASI_NEWTON_SOLVE, DIFFEQ_MODIFIED_NEWTON_SOLVE, DIFFEQ_SPARSE_DIRECT
     implicit none
     private
     public :: flexible_static_settings
@@ -78,6 +78,7 @@ module dynamics_flexible_body_solvers
         logical :: sparse = .false.
             !! Use sparse BDF mass matrices and Newton solves. Only BDF supports
             !! this option; the default dense path supports all integrators.
+            !! Joint-constrained Newton systems use pivoted sparse direct LU.
         integer :: bdf_solver_scheme = DIFFEQ_MODIFIED_NEWTON_SOLVE
             !! For the BDF solver, there are 3 possible solution schemes to
             !! handle the linear system arrising as part of the solution process.
@@ -211,7 +212,8 @@ contains
         !! complete RHS, without assuming a sparsity pattern. Its cost and
         !! storage may be large, especially for GGL systems whose inverse
         !! physical mass can couple otherwise disconnected equations. GGL
-        !! constraint Jacobians and initial rank checks remain dense.
+        !! constraint Jacobians and initial rank checks remain dense. GGL
+        !! Newton systems use pivoted sparse direct LU, which can incur fill.
         !!
         !! Invalid inputs and integration failures cause `error stop`.
         !! Moving supports, state-dependent applied loads and inertia, and
@@ -388,6 +390,13 @@ contains
             call transient_gradient(times(1), state(:n), gradient, ctx)
             if (.not.independent_constraints(gradient)) error stop DYN_CONSTRAINT_ERROR
             call dae%initialize_multipliers(times(1), state, ctx)
+            if (opts%sparse) then
+                ! GGL's algebraic block can cause zero pivots in unpivoted ILUT.
+                select type (solver)
+                class is (bdf)
+                    call solver%set_sparse_solver(DIFFEQ_SPARSE_DIRECT)
+                end select
+            end if
             call solver%solve(dae, times, state, args=ctx)
         end if
 
@@ -418,25 +427,27 @@ contains
         rst = this%sparse
     end function
 
-    subroutine flexible_ode_sparse_jacobian(this, x, y, jac, args)
+    subroutine flexible_ode_sparse_jacobian(this, x, y, jac, args, err)
         class(flexible_sparse_ode), intent(inout) :: this
         real(real64), intent(in) :: x
         real(real64), intent(in), dimension(:) :: y
         type(csr_matrix), intent(out) :: jac
         class(*), intent(in), optional :: args
-        call flexible_sparse_jacobian(this, x, y, jac, args)
+        type(ode_callback_error), intent(out), optional :: err
+        call flexible_sparse_jacobian(this, x, y, jac, args, err)
     end subroutine
 
-    subroutine flexible_ggl_sparse_jacobian(this, x, y, jac, args)
+    subroutine flexible_ggl_sparse_jacobian(this, x, y, jac, args, err)
         class(flexible_sparse_ggl), intent(inout) :: this
         real(real64), intent(in) :: x
         real(real64), intent(in), dimension(:) :: y
         type(csr_matrix), intent(out) :: jac
         class(*), intent(in), optional :: args
-        call flexible_sparse_jacobian(this, x, y, jac, args)
+        type(ode_callback_error), intent(out), optional :: err
+        call flexible_sparse_jacobian(this, x, y, jac, args, err)
     end subroutine
 
-    subroutine flexible_sparse_jacobian(model, x, y, jac, args)
+    subroutine flexible_sparse_jacobian(model, x, y, jac, args, err)
         !! Differentiate the complete RHS, including the GGL algebraic rows.
         !! No assumed sparsity pattern may discard mass-inverse couplings.
         class(ode_container), intent(inout) :: model
@@ -444,6 +455,8 @@ contains
         real(real64), intent(in), dimension(:) :: y
         type(csr_matrix), intent(out) :: jac
         class(*), intent(in), optional :: args
+        type(ode_callback_error), intent(out), optional :: err
+        type(ode_callback_error) :: status
         real(real64), allocatable, dimension(:) :: shifted
         real(real64), allocatable, dimension(:) :: baseline
         real(real64), allocatable, dimension(:) :: perturbed
@@ -460,7 +473,16 @@ contains
         n = size(y)
         allocate(shifted(n), baseline(n), perturbed(n), rows(0), cols(0), values(0))
         shifted = y
-        call model%compute_rhs(x, y, baseline, args)
+        if (present(err)) err = ode_callback_error()
+        call model%compute_rhs(x, y, baseline, err=status, args=args)
+        if (status%error_flag /= 0) then
+            if (present(err)) then
+                err = status
+            else
+                error stop status%error_flag
+            end if
+            return
+        end if
         count = 0
         do j = 1, n
             h = model%get_finite_difference_step() * max(1.0d0, abs(y(j)))
@@ -468,7 +490,15 @@ contains
             if (.not.ieee_is_finite(shifted(j))) error stop DYN_INVALID_INPUT_ERROR
             h = shifted(j) - y(j)
             if (h <= 0.0d0) error stop DYN_INVALID_INPUT_ERROR
-            call model%compute_rhs(x, shifted, perturbed, args)
+            call model%compute_rhs(x, shifted, perturbed, err=status, args=args)
+            if (status%error_flag /= 0) then
+                if (present(err)) then
+                    err = status
+                else
+                    error stop status%error_flag
+                end if
+                return
+            end if
             shifted(j) = y(j)
             do i = 1, n
                 value = (perturbed(i) - baseline(i)) / h

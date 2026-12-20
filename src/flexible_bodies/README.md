@@ -283,6 +283,9 @@ For sparse BDF integration, set `settings%sparse = .true.` and leave
 `settings%solver` at `FLEXIBLE_BDF`. Both joint-free and GGL systems use
 the sparse path. A non-BDF solver with `sparse = .true.` is invalid.
 This requires a diffeq build with the sparse BDF and GGL interfaces.
+Joint-constrained Newton systems use pivoted sparse direct LU because the
+GGL algebraic block can cause zero pivots in the default ILUT preconditioner.
+The direct factorization can incur additional fill.
 The reduced mass is assembled and checked without a dense mass matrix;
 the sparse definiteness check can itself incur fill and quadratic work.
 The complete right-hand-side Jacobian is formed by forward differences,
